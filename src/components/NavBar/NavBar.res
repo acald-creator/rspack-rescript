@@ -120,6 +120,16 @@ module NavBar = {
           {React.string("Posts")}
         </a>
         {switch auth.state {
+        | AuthContext.LoggedIn(_) =>
+          <a
+            className={linkStyles(~active=currentPath == "/journal")}
+            href="/journal"
+            onClick={evt => handleNav("/journal", evt)}>
+            {React.string("Journal")}
+          </a>
+        | AuthContext.LoggedOut => React.null
+        }}
+        {switch auth.state {
         | AuthContext.LoggedIn(user) =>
           <a
             className={linkStyles(~active=currentPath == "/login")}

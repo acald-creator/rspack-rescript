@@ -40,6 +40,15 @@ let make = () => {
     <ProtectedRoute.ProtectedRoute>
       <PostsPage />
     </ProtectedRoute.ProtectedRoute>
+  | list{"posts", id} =>
+    <ProtectedRoute.ProtectedRoute>
+      <PostPage id />
+    </ProtectedRoute.ProtectedRoute>
+  | list{"journal"}
+  | list{"journal", _} =>
+    <ProtectedRoute.ProtectedRoute>
+      <JournalPage />
+    </ProtectedRoute.ProtectedRoute>
   | list{"login"} => <LoginPage />
   | list{"callback"} => <CallbackPage />
   | _ => <NotFound />
