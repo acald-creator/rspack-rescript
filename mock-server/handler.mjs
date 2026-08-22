@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSchema, createYoga } from "graphql-yoga";
 
-const DEFAULT_CLIENT_ID = "rspack-rescript-template";
+const DEFAULT_CLIENT_ID = "the-journal";
 const CODE_TTL_MS = 5 * 60 * 1000;
 const TOKEN_TTL_SEC = 3600;
 

@@ -2,6 +2,8 @@
 
 A signed-in journal: browse titles and synopses, read a full entry, then write or revise at the author desk. Built with ReScript, Rspack, React 19, Relay, and Cosmonexus tokens, with Playfair Display for the editorial type.
 
+Source: [github.com/acald-creator/the-journal](https://github.com/acald-creator/the-journal)
+
 Live demo: [rspack-rescript.vercel.app](https://rspack-rescript.vercel.app)
 
 ![Home page](docs/screenshots/home.png)
@@ -164,7 +166,7 @@ Optional env vars:
 |----------|---------|
 | `API_BASE` | Mock origin. Empty in production (same origin). Defaults to `http://localhost:4000` in development. |
 | `GRAPHQL_ENDPOINT` | Full GraphQL URL override |
-| `OAUTH_CLIENT_ID` | Defaults to `rspack-rescript-template` |
+| `OAUTH_CLIENT_ID` | Defaults to `the-journal` |
 | `ALLOWED_ORIGINS` | Extra CORS / redirect origins, comma-separated |
 
 ## License

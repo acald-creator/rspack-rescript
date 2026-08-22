@@ -24,7 +24,7 @@ const listen = () =>
 describe("mock OAuth allowlist", () => {
 	it("allows local and Vercel preview origins", () => {
 		expect(isAllowedOrigin("http://localhost:8080")).toBe(true);
-		expect(isAllowedOrigin("https://rspack-rescript-git-main.vercel.app")).toBe(
+		expect(isAllowedOrigin("https://the-journal-git-main.vercel.app")).toBe(
 			true,
 		);
 		expect(isAllowedOrigin("https://evil.example")).toBe(false);
@@ -54,7 +54,7 @@ describe("mock OAuth + GraphQL server", () => {
 
 	it("completes authorize, token, and userinfo", async () => {
 		const authorize = new URL(`http://127.0.0.1:${port}/oauth/authorize`);
-		authorize.searchParams.set("client_id", "rspack-rescript-template");
+		authorize.searchParams.set("client_id", "the-journal");
 		authorize.searchParams.set(
 			"redirect_uri",
 			"http://localhost:8080/callback",
@@ -78,7 +78,7 @@ describe("mock OAuth + GraphQL server", () => {
 			},
 			body: new URLSearchParams({
 				grant_type: "authorization_code",
-				client_id: "rspack-rescript-template",
+				client_id: "the-journal",
 				code,
 				redirect_uri: "http://localhost:8080/callback",
 				code_verifier: verifier,
@@ -108,7 +108,7 @@ describe("mock OAuth + GraphQL server", () => {
 
 	it("rejects an open redirect", async () => {
 		const authorize = new URL(`http://127.0.0.1:${port}/oauth/authorize`);
-		authorize.searchParams.set("client_id", "rspack-rescript-template");
+		authorize.searchParams.set("client_id", "the-journal");
 		authorize.searchParams.set("redirect_uri", "https://evil.example/callback");
 		authorize.searchParams.set("state", "demo-state");
 		authorize.searchParams.set("code_challenge", challenge);

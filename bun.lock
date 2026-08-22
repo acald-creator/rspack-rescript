@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "rspack-rescript-react",
+      "name": "the-journal",
       "dependencies": {
         "@cosmonexus/design-tokens": "^0.1.1",
         "@cosmonexus/nova-emotion": "^0.1.1",
