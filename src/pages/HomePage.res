@@ -26,15 +26,55 @@ module HeroSection = {
 
     <section className={heroStyles}>
       <Components.Typography.Overline>
-        {React.string("A ReScript Template")}
+        {React.string("A signed-in journal")}
       </Components.Typography.Overline>
       <Components.Typography.Display size=#"4xl" className={css({"marginTop": "1rem"})}>
-        {React.string("Build modern web applications with type safety")}
+        {React.string("Read the entry. Write at the desk.")}
       </Components.Typography.Display>
       <div className={dividerStyles} />
       <Components.Typography.Body className={css({"color": Color.textSecondary, "fontStyle": "italic"})}>
-        {React.string("Rspack, ReScript, React 19, Relay, and Emotion CSS-in-JS working together.")}
+        {React.string("Browse titles and synopses, open a full piece, then revise it in a serif writing desk.")}
       </Components.Typography.Body>
+    </section>
+  }
+}
+
+module HowItWorks = {
+  @react.component
+  let make = () => {
+    let sectionStyles = css({
+      "padding": "0 1rem 2rem",
+      "maxWidth": "680px",
+      "margin": "0 auto",
+    })
+
+    let itemStyles = css({
+      "borderTop": `1px solid ${Color.border}`,
+      "padding": "1.5rem 0",
+    })
+
+    let steps = [
+      ("Catalog", "Signed-in posts show the title and a short synopsis."),
+      ("Entry", "Open a piece to read the full journal text."),
+      ("Desk", "Write a new entry or revise one at the author desk."),
+    ]
+
+    <section className={sectionStyles}>
+      <Components.Typography.Overline className={css({"marginBottom": "1rem"})}>
+        {React.string("How it works")}
+      </Components.Typography.Overline>
+      {steps
+      ->Array.map(((title, description)) => {
+        <div key={title} className={itemStyles}>
+          <Components.Typography.Heading level=#h3 size=#xl>
+            {React.string(title)}
+          </Components.Typography.Heading>
+          <Components.Typography.Body className={css({"color": Color.textSecondary, "margin": "0"})}>
+            {React.string(description)}
+          </Components.Typography.Body>
+        </div>
+      })
+      ->React.array}
     </section>
   }
 }
@@ -57,7 +97,7 @@ module FeaturesSection = {
       ("Rspack", "Rust-based bundler for fast builds and hot module replacement."),
       ("ReScript", "Type-safe language compiling to clean, readable JavaScript."),
       ("Relay", "Declarative data fetching with GraphQL colocated queries."),
-      ("Emotion", "CSS-in-JS with a comprehensive design token system."),
+      ("Emotion", "CSS-in-JS with Cosmonexus tokens through nova-emotion."),
     ]
 
     <section className={sectionStyles}>
@@ -84,6 +124,7 @@ module FeaturesSection = {
 let make = () => {
   <div>
     <HeroSection />
+    <HowItWorks />
     <FeaturesSection />
   </div>
 }
