@@ -6,7 +6,14 @@ type config = {
   redirectUri: string,
   authorizeUrl: string,
   tokenUrl: string,
+  userInfoUrl: string,
   scopes: array<string>,
+}
+
+type userInfo = {
+  id: string,
+  name: string,
+  email: string,
 }
 
 type tokenSet = {
@@ -128,6 +135,32 @@ let exchangeCode = async (config: config, code: string) => {
       expiresIn: ei,
     }
   | _ => JsError.throwWithMessage("Token response missing required fields (access_token, token_type, expires_in)")
+  }
+}
+
+let fetchUserInfo = async (config: config, accessToken: string) => {
+  let response = await fetchRaw(
+    config.userInfoUrl,
+    {
+      "method": "GET",
+      "headers": {
+        "authorization": `Bearer ${accessToken}`,
+      },
+    },
+  )
+  let json = await response["json"]()
+  let ok: bool = response["ok"]
+  if !ok {
+    JsError.throwWithMessage("UserInfo request failed")
+  }
+
+  let id: Nullable.t<string> = json["id"]
+  let name: Nullable.t<string> = json["name"]
+  let email: Nullable.t<string> = json["email"]
+
+  switch (id->Nullable.toOption, name->Nullable.toOption, email->Nullable.toOption) {
+  | (Some(id), Some(name), Some(email)) => {id, name, email}
+  | _ => JsError.throwWithMessage("UserInfo response missing required fields (id, name, email)")
   }
 }
 

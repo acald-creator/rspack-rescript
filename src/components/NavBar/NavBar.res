@@ -50,9 +50,35 @@ module NavBar = {
         "transition": "color 200ms ease-out",
       })
 
+    let (theme, setTheme) = React.useState(() => ThemePreference.initial())
+
+    let toggleStyles = css({
+      "background": "transparent",
+      "border": `1px solid ${Color.border}`,
+      "color": Color.textSecondary,
+      "borderRadius": Border.getRadius("md"),
+      "padding": "0.35rem 0.65rem",
+      "fontFamily": "inherit",
+      "fontSize": "0.75rem",
+      "letterSpacing": "0.06em",
+      "textTransform": "uppercase",
+      "cursor": "pointer",
+      "transition": "color 200ms ease-out, border-color 200ms ease-out",
+      ":hover": {
+        "color": Color.textPrimary,
+        "borderColor": Color.borderHover,
+      },
+    })
+
     let handleNav = (path, evt: ReactEvent.Mouse.t) => {
       evt->ReactEvent.Mouse.preventDefault
       RescriptReactRouter.push(path)
+    }
+
+    let handleThemeToggle = _evt => {
+      let next = ThemePreference.toggle(theme)
+      ThemePreference.apply(next)
+      setTheme(_ => next)
     }
 
     <nav className={navStyles}>
@@ -60,6 +86,21 @@ module NavBar = {
         {React.string("The Journal")}
       </a>
       <div className={linksStyles}>
+        <button
+          type_="button"
+          className={toggleStyles}
+          ariaLabel={switch theme {
+          | #dark => "Switch to light theme"
+          | #light => "Switch to dark theme"
+          }}
+          onClick={handleThemeToggle}>
+          {React.string(
+            switch theme {
+            | #dark => "Light"
+            | #light => "Dark"
+            },
+          )}
+        </button>
         <a
           className={linkStyles(~active=currentPath == "/")}
           href="/"

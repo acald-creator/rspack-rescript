@@ -96,12 +96,12 @@ Tokens are centralized in `src/styles/Theme.res`. Components reference tokens vi
 
 ### Authentication
 
-OAuth 2.0 Authorization Code + PKCE flow:
+OAuth 2.0 Authorization Code + PKCE flow (demo mock, auto-approves):
 
 1. User clicks "Sign in with OAuth" on `/login`
-2. Browser redirects to mock server's `/oauth/authorize`
-3. Mock server auto-approves, redirects to `/callback?code=...&state=...`
-4. `CallbackPage` validates state, exchanges code for token
+2. Browser redirects to the mock `/oauth/authorize`
+3. Mock auto-approves and redirects to `/callback?code=...&state=...`
+4. `CallbackPage` validates state, exchanges the code, then calls `/oauth/userinfo`
 5. User is authenticated and can access `/posts`
 
 ![Sign in page](docs/screenshots/posts.png)
@@ -143,7 +143,18 @@ module PostsQuery = %relay(`
 
 ## Deployment
 
-Deployed via [Vercel](https://vercel.com). The Posts and Login pages require the mock server running locally.
+The SPA and the demo GraphQL/OAuth mock both deploy on [Vercel](https://vercel.com). Production and preview builds call `/graphql` and `/oauth/*` on the current origin; Vercel rewrites those to a serverless function. Locally the app still uses `http://localhost:4000`.
+
+The mock auto-approves PKCE login and returns Alice Chen. It is a template demo, not a real identity provider.
+
+Optional env vars:
+
+| Variable | Purpose |
+|----------|---------|
+| `API_BASE` | Mock origin. Empty in production (same origin). Defaults to `http://localhost:4000` in development. |
+| `GRAPHQL_ENDPOINT` | Full GraphQL URL override |
+| `OAUTH_CLIENT_ID` | Defaults to `rspack-rescript-template` |
+| `ALLOWED_ORIGINS` | Extra CORS / redirect origins, comma-separated |
 
 ## License
 

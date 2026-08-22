@@ -1,0 +1,15 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"buildCommand": "bun run res:build && bun run build",
+	"outputDirectory": "dist",
+	"rewrites": [
+		{ "source": "/graphql", "destination": "/api/graphql" },
+		{ "source": "/oauth/:path*", "destination": "/api/oauth/:path*" },
+		{ "source": "/((?!api/).*)", "destination": "/index.html" }
+	],
+	"functions": {
+		"api/[...path].mjs": {
+			"includeFiles": "mock-server/**"
+		}
+	}
+}

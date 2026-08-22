@@ -12,8 +12,14 @@ module.exports = {
 			"process.env.NODE_ENV": JSON.stringify(
 				isProduction ? "production" : "development",
 			),
+			"process.env.API_BASE": JSON.stringify(
+				process.env.API_BASE ?? (isProduction ? "" : "http://localhost:4000"),
+			),
 			"process.env.GRAPHQL_ENDPOINT": JSON.stringify(
-				process.env.GRAPHQL_ENDPOINT || "http://localhost:4000/graphql",
+				process.env.GRAPHQL_ENDPOINT || "",
+			),
+			"process.env.OAUTH_CLIENT_ID": JSON.stringify(
+				process.env.OAUTH_CLIENT_ID || "rspack-rescript-template",
 			),
 		}),
 		!isProduction && new ReactRefreshPlugin(),

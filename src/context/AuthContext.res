@@ -1,18 +1,4 @@
-// Auth configuration for the template
-// Points to the mock server in development
-let oauthConfig: OAuthPkce.config = {
-  clientId: "rspack-rescript-template",
-  redirectUri: "http://localhost:8080/callback",
-  authorizeUrl: "http://localhost:4000/oauth/authorize",
-  tokenUrl: "http://localhost:4000/oauth/token",
-  scopes: ["openid", "profile", "email"],
-}
-
-type user = {
-  id: string,
-  name: string,
-  email: string,
-}
+type user = OAuthPkce.userInfo
 
 type authState =
   | LoggedOut
@@ -57,7 +43,7 @@ module Provider = {
     let (state, setState) = React.useState(() => LoggedOut)
 
     let login = async () => {
-      let url = await OAuthPkce.startAuth(oauthConfig)
+      let url = await OAuthPkce.startAuth(DemoApi.oauthConfig())
       setWindowLocation(url)
     }
 
@@ -74,13 +60,10 @@ module Provider = {
 
       switch (code, returnedState, storedState) {
       | (Some(c), Some(rs), Some(ss)) if rs === ss => {
-          let _tokenSet = await OAuthPkce.exchangeCode(oauthConfig, c)
-          // In production, decode the JWT or call /userinfo
-          setState(_ => LoggedIn({
-            id: "user-1",
-            name: "Alice Chen",
-            email: "alice@example.com",
-          }))
+          let config = DemoApi.oauthConfig()
+          let tokenSet = await OAuthPkce.exchangeCode(config, c)
+          let user = await OAuthPkce.fetchUserInfo(config, tokenSet.accessToken)
+          setState(_ => LoggedIn(user))
         }
       | (_, Some(_), _) =>
         Console.error("OAuth callback state mismatch — possible CSRF attack. Aborting.")
@@ -103,7 +86,7 @@ module Provider = {
 // module Provider = {
 //   @react.component
 //   let make = (~children) => {
-//     <OAuthReact.AuthProvider config={oauthConfig}>
+//     <OAuthReact.AuthProvider config={DemoApi.oauthConfig()}>
 //       {children}
 //     </OAuthReact.AuthProvider>
 //   }

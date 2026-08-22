@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"scripts": {
 		"dev": "concurrently \"bun run res:dev\" \"rspack serve\" \"bun run dev:server\"",
-		"dev:server": "node mock-server/index.js",
+		"dev:server": "node mock-server/index.mjs",
 		"build": "cross-env NODE_ENV=production rspack build",
 		"relay": "rescript-relay-compiler",
 		"relay:watch": "rescript-relay-compiler --watch",
@@ -31,7 +31,9 @@
 		"react-relay": "20.1.1",
 		"relay-runtime": "20.1.1",
 		"rescript": "12.2.0",
-		"rescript-relay": "4.4.1"
+		"rescript-relay": "4.4.1",
+		"graphql": "16.11.0",
+		"graphql-yoga": "5.12.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.11",
@@ -50,8 +52,6 @@
 		"commitizen": "^4.3.1",
 		"concurrently": "^9.2.1",
 		"cross-env": "^10.1.0",
-		"graphql": "16.11.0",
-		"graphql-yoga": "5.12.0",
 		"husky": "^9.1.7",
 		"inquirer": "^13.4.1",
 		"jsdom": "^29.0.2",
