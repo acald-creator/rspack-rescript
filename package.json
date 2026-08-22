@@ -31,7 +31,7 @@
 		"react-relay": "20.1.1",
 		"relay-runtime": "20.1.1",
 		"rescript": "12.2.0",
-		"rescript-relay": "4.4.1",
+		"rescript-relay": "4.5.1",
 		"graphql": "16.11.0",
 		"graphql-yoga": "5.12.0"
 	},
