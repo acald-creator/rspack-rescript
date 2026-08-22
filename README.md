@@ -1,6 +1,6 @@
 # The Journal
 
-A signed-in journal: browse titles and synopses, read a full entry, then write or revise at the author desk. Built with ReScript, Rspack, React 19, Relay, and Cosmonexus tokens, with Playfair Display for the editorial type.
+A journal: browse titles and synopses, read a full entry, then sign in to write or revise at the author desk. Built with ReScript, Rspack, React 19, Relay, and Cosmonexus tokens, with Playfair Display for the editorial type.
 
 Source: [github.com/acald-creator/the-journal](https://github.com/acald-creator/the-journal)
 
@@ -24,11 +24,12 @@ Live demo: [the-journal-antonettes-projects.vercel.app](https://the-journal-anto
 
 | Route | Description |
 |-------|-------------|
-| `/` | Journal homepage: how it works, then the stack |
+| `/` | Journal front: latest entry and recent writing |
+| `/about` | Masthead, how reading and writing are split |
 | `/components` | Component library: actions, forms, feedback, editorial type |
-| `/posts` | Index of writing: title and synopsis (protected) |
-| `/posts/:id` | Full journal entry |
-| `/journal` | Author desk: read, write, and edit entries |
+| `/posts` | Index of writing: title and synopsis |
+| `/posts/:id` | Full journal entry, with older and newer links |
+| `/journal` | Author desk: write and edit (protected) |
 | `/login` | OAuth 2.0 PKCE sign-in |
 
 ![Components page](docs/screenshots/components.png)
@@ -84,8 +85,8 @@ This starts three processes concurrently:
 ### Project structure
 
 ```
-src/
-  pages/            # Route pages (Home, Posts, Post, Journal, Login, Components)
+  src/
+    pages/            # Home, About, Posts, Post, Journal, Login, Components
   components/       # UI components (Button, Card, Input, Typography, ...)
   lib/              # Shared helpers (date formatting, synopses)
   styles/           # Design system (Theme, GlobalStyles, Layout)
@@ -109,7 +110,7 @@ OAuth 2.0 Authorization Code + PKCE flow (demo mock, auto-approves):
 2. Browser redirects to the mock `/oauth/authorize`
 3. Mock auto-approves and redirects to `/callback?code=...&state=...`
 4. `CallbackPage` validates state, exchanges the code, then calls `/oauth/userinfo`
-5. User is authenticated and can access `/posts` and `/journal`
+5. User is authenticated and can access `/journal`
 
 ![Sign in page](docs/screenshots/posts.png)
 

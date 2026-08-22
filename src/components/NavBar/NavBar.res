@@ -102,22 +102,16 @@ module NavBar = {
           )}
         </button>
         <a
-          className={linkStyles(~active=currentPath == "/")}
-          href="/"
-          onClick={evt => handleNav("/", evt)}>
-          {React.string("Home")}
-        </a>
-        <a
-          className={linkStyles(~active=currentPath == "/components")}
-          href="/components"
-          onClick={evt => handleNav("/components", evt)}>
-          {React.string("Components")}
-        </a>
-        <a
           className={linkStyles(~active=currentPath == "/posts")}
           href="/posts"
           onClick={evt => handleNav("/posts", evt)}>
           {React.string("Posts")}
+        </a>
+        <a
+          className={linkStyles(~active=currentPath == "/about")}
+          href="/about"
+          onClick={evt => handleNav("/about", evt)}>
+          {React.string("About")}
         </a>
         {switch auth.state {
         | AuthContext.LoggedIn(_) =>

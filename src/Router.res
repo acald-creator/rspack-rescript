@@ -35,15 +35,10 @@ let make = () => {
 
   switch url.path {
   | list{} => <HomePage />
+  | list{"about"} => <AboutPage />
   | list{"components"} => <ComponentsPage />
-  | list{"posts"} =>
-    <ProtectedRoute.ProtectedRoute>
-      <PostsPage />
-    </ProtectedRoute.ProtectedRoute>
-  | list{"posts", id} =>
-    <ProtectedRoute.ProtectedRoute>
-      <PostPage id />
-    </ProtectedRoute.ProtectedRoute>
+  | list{"posts"} => <PostsPage />
+  | list{"posts", id} => <PostPage id />
   | list{"journal"}
   | list{"journal", _} =>
     <ProtectedRoute.ProtectedRoute>

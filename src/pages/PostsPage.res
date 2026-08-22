@@ -2,6 +2,8 @@ open Emotion.Css
 open Emotion.Utils
 
 module Skeleton = Skeleton.Skeleton
+module PostTeaser = PostTeaser.PostTeaser
+module Typography = Typography.Typography
 
 module PostsQuery = %relay(`
   query PostsPageQuery {
@@ -17,76 +19,7 @@ module PostsQuery = %relay(`
   }
 `)
 
-module PostItem = {
-  module Typography = Typography.Typography
-
-  @react.component
-  let make = (~id, ~title, ~body, ~authorName, ~createdAt) => {
-    let itemStyles = css({
-      "borderBottom": `1px solid ${Color.border}`,
-      "paddingBottom": "2rem",
-      "marginBottom": "2rem",
-    })
-
-    let metaStyles = css({
-      "display": "flex",
-      "gap": "0.5rem",
-      "alignItems": "center",
-      "marginBottom": "0.75rem",
-    })
-
-    let dotStyles = css({
-      "color": Color.textSecondary,
-      "fontSize": "0.75rem",
-    })
-
-    let handleOpen = (evt: ReactEvent.Mouse.t) => {
-      evt->ReactEvent.Mouse.preventDefault
-      RescriptReactRouter.push("/posts/" ++ id)
-    }
-
-    <article className={itemStyles}>
-      <div className={metaStyles}>
-        <Typography.Overline> {React.string(authorName)} </Typography.Overline>
-        <span className={dotStyles}> {React.string({`\u00B7`})} </span>
-        <Typography.Overline> {React.string(DateFormat.formatShort(createdAt))} </Typography.Overline>
-      </div>
-      <a
-        href={"/posts/" ++ id}
-        onClick={handleOpen}
-        className={css({
-          "color": "inherit",
-          "textDecoration": "none",
-        })}>
-        <Typography.Heading level=#h2 size=#"2xl">
-          {React.string(title)}
-        </Typography.Heading>
-      </a>
-      <Typography.Body className={css({"color": Color.textSecondary, "margin": "0.75rem 0 0"})}>
-        {React.string(Excerpt.fromBody(body))}
-      </Typography.Body>
-      <a
-        href={"/posts/" ++ id}
-        onClick={handleOpen}
-        className={css({
-          "display": "inline-block",
-          "marginTop": "1rem",
-          "color": Color.primary,
-          "fontSize": "0.75rem",
-          "letterSpacing": "0.08em",
-          "textTransform": "uppercase",
-          "textDecoration": "none",
-          "fontWeight": "600",
-        })}>
-        {React.string("Continue reading")}
-      </a>
-    </article>
-  }
-}
-
 module PostsList = {
-  module Typography = Typography.Typography
-
   @react.component
   let make = () => {
     let data = PostsQuery.use(~variables=())
@@ -94,7 +27,7 @@ module PostsList = {
     <div>
       {data.posts
       ->Array.map(post => {
-        <PostItem
+        <PostTeaser
           key={post.id}
           id={post.id}
           title={post.title}
@@ -109,8 +42,6 @@ module PostsList = {
 }
 
 module ServerUnavailable = {
-  module Typography = Typography.Typography
-
   @react.component
   let make = () => {
     let containerStyles = css({
@@ -140,10 +71,18 @@ module ServerUnavailable = {
   }
 }
 
-module Typography = Typography.Typography
-
 @react.component
 let make = () => {
+  let auth = AuthContext.useAuth()
+  let writePath = switch auth.state {
+  | AuthContext.LoggedIn(_) => "/journal"
+  | AuthContext.LoggedOut => "/login"
+  }
+  let writeLabel = switch auth.state {
+  | AuthContext.LoggedIn(_) => "Write in the journal"
+  | AuthContext.LoggedOut => "Sign in to write"
+  }
+
   let containerStyles = css({
     "padding": "4rem 1rem",
     "maxWidth": "680px",
@@ -159,12 +98,17 @@ let make = () => {
         "gap": "1rem",
         "marginBottom": "2rem",
       })}>
-      <Typography.Overline> {React.string("Recent Writing")} </Typography.Overline>
+      <div>
+        <Typography.Overline> {React.string("Index")} </Typography.Overline>
+        <Typography.Heading level=#h1 size=#"3xl" className={css({"marginTop": "0.5rem"})}>
+          {React.string("All writing")}
+        </Typography.Heading>
+      </div>
       <a
-        href="/journal"
+        href={writePath}
         onClick={evt => {
           evt->ReactEvent.Mouse.preventDefault
-          RescriptReactRouter.push("/journal")
+          RescriptReactRouter.push(writePath)
         }}
         className={css({
           "color": Color.primary,
@@ -173,8 +117,9 @@ let make = () => {
           "textTransform": "uppercase",
           "textDecoration": "none",
           "fontWeight": "600",
+          "whiteSpace": "nowrap",
         })}>
-        {React.string("Write in the journal")}
+        {React.string(writeLabel)}
       </a>
     </div>
     <RescriptReactErrorBoundary fallback={_ => <ServerUnavailable />}>
