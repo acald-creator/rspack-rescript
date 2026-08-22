@@ -29,7 +29,7 @@ const posts = [
 	{
 		id: "post-1",
 		title: "Getting Started with ReScript",
-		body: "ReScript is a robustly typed language that compiles to efficient and human-readable JavaScript. It comes with a lightning fast compiler toolchain that scales to any codebase size.\n\nThe type system stays out of the way until you need it, which makes it a good fit for a small journal as much as a large product. This template uses that compiler, then lets React and Relay handle the rest of the page.",
+		body: "ReScript is a robustly typed language that compiles to efficient and human-readable JavaScript. It comes with a lightning fast compiler toolchain that scales to any codebase size.\n\nThe type system stays out of the way until you need it, which makes it a good fit for a small journal as much as a large product. This desk uses that compiler, then lets React and Relay handle the rest of the page.",
 		createdAt: "2026-04-10T10:00:00Z",
 		authorId: "user-1",
 	},

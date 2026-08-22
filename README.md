@@ -22,7 +22,7 @@ Live demo: [rspack-rescript.vercel.app](https://rspack-rescript.vercel.app)
 
 | Route | Description |
 |-------|-------------|
-| `/` | Editorial homepage with stack overview |
+| `/` | Journal homepage: how it works, then the stack |
 | `/components` | Component library showcase |
 | `/posts` | Index of writing: title and synopsis (protected) |
 | `/posts/:id` | Full journal entry |
