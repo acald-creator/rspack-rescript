@@ -8,7 +8,10 @@
 		{ "source": "/((?!api/).*)", "destination": "/index.html" }
 	],
 	"functions": {
-		"api/[...path].mjs": {
+		"api/graphql.mjs": {
+			"includeFiles": "mock-server/**"
+		},
+		"api/oauth/[...path].mjs": {
 			"includeFiles": "mock-server/**"
 		}
 	}

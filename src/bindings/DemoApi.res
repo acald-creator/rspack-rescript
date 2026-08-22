@@ -10,11 +10,22 @@ let windowOrigin: unit => string = %raw(`
   }
 `)
 
-let apiBase = () =>
-  switch apiBaseEnv {
-  | "" => windowOrigin()
-  | base => base
+let resolveApiBase: string => string = %raw(`
+  function(explicit) {
+    var origin = (typeof window !== "undefined" && window.location)
+      ? window.location.origin
+      : "http://localhost:8080";
+    var hostname = "";
+    try { hostname = new URL(origin).hostname; } catch (e) {}
+    var hosted = hostname !== "localhost" && hostname !== "127.0.0.1";
+    if (hosted) {
+      return origin;
+    }
+    return explicit || "http://localhost:4000";
   }
+`)
+
+let apiBase = () => resolveApiBase(apiBaseEnv)
 
 let graphqlEndpoint = () =>
   switch graphqlEndpointEnv {
