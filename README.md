@@ -4,7 +4,7 @@ A signed-in journal: browse titles and synopses, read a full entry, then write o
 
 Source: [github.com/acald-creator/the-journal](https://github.com/acald-creator/the-journal)
 
-Live demo: [rspack-rescript.vercel.app](https://rspack-rescript.vercel.app)
+Live demo: [the-journal.vercel.app](https://the-journal.vercel.app)
 
 ![Home page](docs/screenshots/home.png)
 
