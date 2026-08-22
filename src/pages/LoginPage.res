@@ -46,7 +46,7 @@ let make = () => {
       </Typography.Body>
       <div className={cardStyles}>
         <Typography.Body className={css({"marginBottom": "1.5rem", "color": Color.textSecondary})}>
-          {React.string("This template demonstrates the OAuth 2.0 Authorization Code flow with PKCE, using the mock server for local development.")}
+          {React.string("This template demonstrates the OAuth 2.0 Authorization Code flow with PKCE. The demo mock auto-approves and returns a sample user.")}
         </Typography.Body>
         <Button
           variant=#primary
@@ -55,11 +55,11 @@ let make = () => {
           {React.string("Sign in with OAuth")}
         </Button>
         <Typography.Caption className={css({"marginTop": "1.5rem", "display": "block"})}>
-          {React.string("Requires the mock server. Run ")}
+          {React.string("Locally this uses ")}
           <code className={css({"fontSize": "0.8125rem", "color": Color.primary})}>
             {React.string("bun run dev:server")}
           </code>
-          {React.string(" locally.")}
+          {React.string(". On Vercel the same mock is hosted next to the app.")}
         </Typography.Caption>
       </div>
     </div>

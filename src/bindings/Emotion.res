@@ -11,14 +11,6 @@ module Utils = {
   open Css
   open Theme
 
-  // Pseudo-class helpers with theme integration
-  let hover = styles => css({":hover": styles})
-  let focus = styles => css({":focus": styles})
-  let active = styles => css({":active": styles})
-  let disabled = styles => css({":disabled": styles})
-  let firstChild = styles => css({":first-child": styles})
-  let lastChild = styles => css({":last-child": styles})
-
   // Responsive helpers using theme breakpoints
   module Responsive = {
     // For now, use raw CSS strings for media queries

@@ -44,58 +44,50 @@ module Input = {
   // Variant styles
   let getVariantStyles = (variant: variant) => {
     switch variant {
-    | #default => cx([
-        css({
-          "backgroundColor": Color.bgSecondary,
-          "border": `1px solid ${Color.border}`,
-          "borderRadius": Border.getRadius("md"),
-          "color": Color.textPrimary
-        }),
-        focus({
+    | #default => css({
+        "backgroundColor": Color.bgSecondary,
+        "border": `1px solid ${Color.border}`,
+        "borderRadius": Border.getRadius("md"),
+        "color": Color.textPrimary,
+        ":focus": {
           "borderColor": Color.primary,
-          "boxShadow": Shadow.getFocusShadow("primary")
-        })
-      ])
-    | #filled => cx([
-        css({
-          "backgroundColor": Color.bgElevated,
-          "border": "1px solid transparent",
-          "borderRadius": Border.getRadius("md"),
-          "color": Color.textPrimary
-        }),
-        hover({"backgroundColor": Color.border}),
-        focus({
+          "boxShadow": Shadow.getFocusShadow("primary"),
+        },
+      })
+    | #filled => css({
+        "backgroundColor": Color.bgElevated,
+        "border": "1px solid transparent",
+        "borderRadius": Border.getRadius("md"),
+        "color": Color.textPrimary,
+        ":hover": {"backgroundColor": Color.border},
+        ":focus": {
           "backgroundColor": Color.bgSecondary,
           "borderColor": Color.primary,
-          "boxShadow": Shadow.getFocusShadow("primary")
-        })
-      ])
-    | #outlined => cx([
-        css({
-          "backgroundColor": "transparent",
-          "border": `2px solid ${Color.border}`,
-          "borderRadius": Border.getRadius("md"),
-          "color": Color.textPrimary
-        }),
-        focus({
+          "boxShadow": Shadow.getFocusShadow("primary"),
+        },
+      })
+    | #outlined => css({
+        "backgroundColor": "transparent",
+        "border": `2px solid ${Color.border}`,
+        "borderRadius": Border.getRadius("md"),
+        "color": Color.textPrimary,
+        ":focus": {
           "borderColor": Color.primary,
-          "boxShadow": Shadow.getFocusShadow("primary")
-        })
-      ])
-    | #flushed => cx([
-        css({
-          "backgroundColor": "transparent",
-          "border": "none",
-          "borderBottom": `2px solid ${Color.border}`,
-          "borderRadius": "0",
-          "color": Color.textPrimary,
-          "padding": "0.5rem 0"
-        }),
-        focus({
+          "boxShadow": Shadow.getFocusShadow("primary"),
+        },
+      })
+    | #flushed => css({
+        "backgroundColor": "transparent",
+        "border": "none",
+        "borderBottom": `2px solid ${Color.border}`,
+        "borderRadius": "0",
+        "color": Color.textPrimary,
+        "padding": "0.5rem 0",
+        ":focus": {
           "borderBottomColor": Color.primary,
-          "boxShadow": `0 1px 0 0 ${Color.primary}`
-        })
-      ])
+          "boxShadow": `0 1px 0 0 ${Color.primary}`,
+        },
+      })
     }
   }
 

@@ -8,12 +8,19 @@ const isProduction = process.env.NODE_ENV === "production";
 module.exports = {
 	plugins: [
 		new rspack.HtmlRspackPlugin({ template: "./index.html" }),
+		new rspack.CopyRspackPlugin({
+			patterns: [{ from: "theme-boot.js" }],
+		}),
 		new rspack.DefinePlugin({
 			"process.env.NODE_ENV": JSON.stringify(
 				isProduction ? "production" : "development",
 			),
+			"process.env.API_BASE": JSON.stringify(process.env.API_BASE || ""),
 			"process.env.GRAPHQL_ENDPOINT": JSON.stringify(
-				process.env.GRAPHQL_ENDPOINT || "http://localhost:4000/graphql",
+				process.env.GRAPHQL_ENDPOINT || "",
+			),
+			"process.env.OAUTH_CLIENT_ID": JSON.stringify(
+				process.env.OAUTH_CLIENT_ID || "rspack-rescript-template",
 			),
 		}),
 		!isProduction && new ReactRefreshPlugin(),

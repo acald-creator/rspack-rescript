@@ -1,0 +1,12 @@
+/* Compensates for @cosmonexus/design-tokens@0.1.1 emitting dark values
+   into tokens.light.css. Remove after upgrading to 0.1.2+. */
+[data-theme="light"] {
+	--cnx-color-surface0: var(--cnx-primitives-color-neutral-50);
+	--cnx-color-surface1: var(--cnx-primitives-color-neutral-100);
+	--cnx-color-surface2: var(--cnx-primitives-color-neutral-150);
+	--cnx-color-surface3: var(--cnx-primitives-color-neutral-200);
+	--cnx-color-surface4: var(--cnx-primitives-color-neutral-250);
+	--cnx-color-text1: var(--cnx-primitives-color-neutral-900);
+	--cnx-color-text2: var(--cnx-primitives-color-neutral-600);
+	--cnx-color-text3: var(--cnx-primitives-color-neutral-500);
+}

@@ -60,54 +60,44 @@ module Button = {
   // Variant styles
   let getVariantStyles = (variant: variant) => {
     switch variant {
-    | #primary => cx([
-        css({
-          "backgroundColor": Color.primary,
-          "color": Color.textInverse
-        }),
-        hover({"backgroundColor": Color.primaryDark}),
-        focus({"boxShadow": Shadow.getFocusShadow("primary")}),
-        active({
+    | #primary => css({
+        "backgroundColor": Color.primary,
+        "color": Color.textInverse,
+        ":hover": {"backgroundColor": Color.primaryDark},
+        ":focus": {"boxShadow": Shadow.getFocusShadow("primary")},
+        ":active": {
           "backgroundColor": Color.primaryDark,
-          "transform": "translateY(1px)"
-        })
-      ])
-    | #secondary => cx([
-        css({
-          "backgroundColor": Color.border,
-          "color": Color.textPrimary
-        }),
-        hover({"backgroundColor": Color.borderHover}),
-        focus({"boxShadow": Shadow.getFocusShadow("primary")})
-      ])
-    | #outline => cx([
-        css({
-          "backgroundColor": "transparent",
-          "color": Color.primary,
-          "border": `1px solid ${Color.primary}`
-        }),
-        hover({
+          "transform": "translateY(1px)",
+        },
+      })
+    | #secondary => css({
+        "backgroundColor": Color.border,
+        "color": Color.textPrimary,
+        ":hover": {"backgroundColor": Color.borderHover},
+        ":focus": {"boxShadow": Shadow.getFocusShadow("primary")},
+      })
+    | #outline => css({
+        "backgroundColor": "transparent",
+        "color": Color.primary,
+        "border": `1px solid ${Color.primary}`,
+        ":hover": {
           "backgroundColor": Color.primary,
-          "color": Color.textInverse
-        }),
-        focus({"boxShadow": Shadow.getFocusShadow("primary")})
-      ])
-    | #ghost => cx([
-        css({
-          "backgroundColor": "transparent",
-          "color": Color.primary
-        }),
-        hover({"backgroundColor": `${Color.primary}14`}),
-        focus({"boxShadow": Shadow.getFocusShadow("primary")})
-      ])
-    | #danger => cx([
-        css({
-          "backgroundColor": Color.error,
-          "color": "white"
-        }),
-        hover({"backgroundColor": Color.errorDark}),
-        focus({"boxShadow": Shadow.getFocusShadow("error")})
-      ])
+          "color": Color.textInverse,
+        },
+        ":focus": {"boxShadow": Shadow.getFocusShadow("primary")},
+      })
+    | #ghost => css({
+        "backgroundColor": "transparent",
+        "color": Color.primary,
+        ":hover": {"backgroundColor": `${Color.primary}14`},
+        ":focus": {"boxShadow": Shadow.getFocusShadow("primary")},
+      })
+    | #danger => css({
+        "backgroundColor": Color.error,
+        "color": "white",
+        ":hover": {"backgroundColor": Color.errorDark},
+        ":focus": {"boxShadow": Shadow.getFocusShadow("error")},
+      })
     }
   }
 
