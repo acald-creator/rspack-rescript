@@ -32,8 +32,36 @@ module AppShell = {
               "width": "100%",
               "borderTop": `1px solid ${Theme.Theme.Colors.border["default"]}`,
             })}>
+            <div
+              className={css({
+                "display": "flex",
+                "flexWrap": "wrap",
+                "justifyContent": "center",
+                "gap": "1.25rem",
+                "marginBottom": "0.75rem",
+              })}>
+              {["/about", "/posts", "/components"]
+              ->Array.map(path => {
+                let label = switch path {
+                | "/about" => "About"
+                | "/posts" => "Posts"
+                | _ => "Components"
+                }
+                <a
+                  key={path}
+                  href={path}
+                  className={css({"color": Theme.Theme.Colors.text["secondary"]})}
+                  onClick={evt => {
+                    evt->ReactEvent.Mouse.preventDefault
+                    RescriptReactRouter.push(path)
+                  }}>
+                  {React.string(label)}
+                </a>
+              })
+              ->React.array}
+            </div>
             <Typography.Typography.Caption>
-              {React.string("Built with Rspack + ReScript + React + Bun")}
+              {React.string("The Journal")}
             </Typography.Typography.Caption>
           </footer>}
     </div>

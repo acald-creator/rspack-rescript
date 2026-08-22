@@ -1,130 +1,126 @@
 open Emotion.Css
 open Emotion.Utils
 
-module Components = {
-  module Button = Button.Button
-  module Typography = Typography.Typography
-  module Card = Card.Card
-}
-
-module HeroSection = {
-  @react.component
-  let make = () => {
-    let heroStyles = css({
-      "maxWidth": "680px",
-      "margin": "0 auto",
-      "padding": "6rem 1rem 4rem",
-      "textAlign": "center",
-    })
-
-    let dividerStyles = css({
-      "width": "3rem",
-      "height": "1px",
-      "backgroundColor": Color.border,
-      "margin": "2rem auto",
-    })
-
-    <section className={heroStyles}>
-      <Components.Typography.Overline>
-        {React.string("A signed-in journal")}
-      </Components.Typography.Overline>
-      <Components.Typography.Display size=#"4xl" className={css({"marginTop": "1rem"})}>
-        {React.string("Read the entry. Write at the desk.")}
-      </Components.Typography.Display>
-      <div className={dividerStyles} />
-      <Components.Typography.Body className={css({"color": Color.textSecondary, "fontStyle": "italic"})}>
-        {React.string("Browse titles and synopses, open a full piece, then revise it in a serif writing desk.")}
-      </Components.Typography.Body>
-    </section>
+module PostsQuery = %relay(`
+  query HomePageQuery {
+    posts {
+      id
+      title
+      body
+      createdAt
+      author {
+        name
+      }
+    }
   }
-}
+`)
 
-module HowItWorks = {
+module Typography = Typography.Typography
+module Button = Button.Button
+module Skeleton = Skeleton.Skeleton
+module PostTeaser = PostTeaser.PostTeaser
+
+module Latest = {
   @react.component
   let make = () => {
-    let sectionStyles = css({
-      "padding": "0 1rem 2rem",
-      "maxWidth": "680px",
-      "margin": "0 auto",
-    })
+    let data = PostsQuery.use(~variables=())
+    let auth = AuthContext.useAuth()
 
-    let itemStyles = css({
-      "borderTop": `1px solid ${Color.border}`,
-      "padding": "1.5rem 0",
-    })
+    let rest = data.posts->Array.slice(~start=1)
+    let writePath = switch auth.state {
+    | AuthContext.LoggedIn(_) => "/journal"
+    | AuthContext.LoggedOut => "/login"
+    }
+    let writeLabel = switch auth.state {
+    | AuthContext.LoggedIn(_) => "Write in the journal"
+    | AuthContext.LoggedOut => "Sign in to write"
+    }
 
-    let steps = [
-      ("Catalog", "Signed-in posts show the title and a short synopsis."),
-      ("Entry", "Open a piece to read the full journal text."),
-      ("Desk", "Write a new entry or revise one at the author desk."),
-    ]
-
-    <section className={sectionStyles}>
-      <Components.Typography.Overline className={css({"marginBottom": "1rem"})}>
-        {React.string("How it works")}
-      </Components.Typography.Overline>
-      {steps
-      ->Array.map(((title, description)) => {
-        <div key={title} className={itemStyles}>
-          <Components.Typography.Heading level=#h3 size=#xl>
-            {React.string(title)}
-          </Components.Typography.Heading>
-          <Components.Typography.Body className={css({"color": Color.textSecondary, "margin": "0"})}>
-            {React.string(description)}
-          </Components.Typography.Body>
-        </div>
+    <div>
+      {switch data.posts[0] {
+      | None =>
+        <Typography.Body className={css({"color": Color.textSecondary})}>
+          {React.string("No entries yet. The desk is empty.")}
+        </Typography.Body>
+      | Some(featured) =>
+        <PostTeaser
+          id={featured.id}
+          title={featured.title}
+          body={featured.body}
+          authorName={featured.author.name}
+          createdAt={featured.createdAt}
+          size=#featured
+        />
+      }}
+      {rest->Array.length > 0
+        ? <Typography.Overline className={css({"marginBottom": "1.5rem", "display": "block"})}>
+            {React.string("Recent writing")}
+          </Typography.Overline>
+        : React.null}
+      {rest
+      ->Array.map(post => {
+        <PostTeaser
+          key={post.id}
+          id={post.id}
+          title={post.title}
+          body={post.body}
+          authorName={post.author.name}
+          createdAt={post.createdAt}
+        />
       })
       ->React.array}
-    </section>
-  }
-}
-
-module FeaturesSection = {
-  @react.component
-  let make = () => {
-    let sectionStyles = css({
-      "padding": "2rem 1rem 4rem",
-      "maxWidth": "680px",
-      "margin": "0 auto",
-    })
-
-    let itemStyles = css({
-      "borderTop": `1px solid ${Color.border}`,
-      "padding": "1.5rem 0",
-    })
-
-    let features = [
-      ("Rspack", "Rust-based bundler for fast builds and hot module replacement."),
-      ("ReScript", "Type-safe language compiling to clean, readable JavaScript."),
-      ("Relay", "Declarative data fetching with GraphQL colocated queries."),
-      ("Emotion", "CSS-in-JS with Cosmonexus tokens through nova-emotion."),
-    ]
-
-    <section className={sectionStyles}>
-      <Components.Typography.Overline className={css({"marginBottom": "1rem"})}>
-        {React.string("The Stack")}
-      </Components.Typography.Overline>
-      {features
-      ->Array.map(((title, description)) => {
-        <div key={title} className={itemStyles}>
-          <Components.Typography.Heading level=#h3 size=#xl>
-            {React.string(title)}
-          </Components.Typography.Heading>
-          <Components.Typography.Body className={css({"color": Color.textSecondary, "margin": "0"})}>
-            {React.string(description)}
-          </Components.Typography.Body>
-        </div>
-      })
-      ->React.array}
-    </section>
+      <div
+        className={css({
+          "display": "flex",
+          "flexWrap": "wrap",
+          "gap": "0.75rem",
+          "marginTop": "0.5rem",
+        })}>
+        <Button variant=#outline onClick={_ => RescriptReactRouter.push("/posts")}>
+          {React.string("All posts")}
+        </Button>
+        <Button variant=#ghost onClick={_ => RescriptReactRouter.push(writePath)}>
+          {React.string(writeLabel)}
+        </Button>
+      </div>
+    </div>
   }
 }
 
 @react.component
 let make = () => {
-  <div>
-    <HeroSection />
-    <HowItWorks />
-    <FeaturesSection />
+  let containerStyles = css({
+    "padding": "4rem 1rem 5rem",
+    "maxWidth": "680px",
+    "margin": "0 auto",
+  })
+
+  <div className={containerStyles}>
+    <Typography.Overline> {React.string("The Journal")} </Typography.Overline>
+    <Typography.Display size=#"4xl" className={css({"marginTop": "1rem"})}>
+      {React.string("Notes in the open. Writing at the desk.")}
+    </Typography.Display>
+    <Typography.Body
+      className={css({
+        "color": Color.textSecondary,
+        "fontStyle": "italic",
+        "margin": "1.5rem 0 3rem",
+      })}>
+      {React.string("Read the catalog without signing in. Open a full entry. Sit down to write when you have something to keep.")}
+    </Typography.Body>
+    <RescriptReactErrorBoundary
+      fallback={_ =>
+        <Typography.Body className={css({"color": Color.textSecondary})}>
+          {React.string("The catalog could not load.")}
+        </Typography.Body>}>
+      <React.Suspense
+        fallback={<div
+          className={css({"display": "flex", "flexDirection": "column", "gap": "1.5rem"})}>
+          <Skeleton variant=#title />
+          <Skeleton.Stack count=3 />
+        </div>}>
+        <Latest />
+      </React.Suspense>
+    </RescriptReactErrorBoundary>
   </div>
 }

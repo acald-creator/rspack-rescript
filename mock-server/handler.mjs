@@ -47,9 +47,23 @@ const posts = [
 		createdAt: "2026-04-12T09:15:00Z",
 		authorId: "user-1",
 	},
+	{
+		id: "post-4",
+		title: "What the desk is for",
+		body: "The catalog is for reading. The desk is for keeping. That split is the whole site: a public index of titles and synopses, a quiet page for the full entry, and a signed-in surface that does not pretend to be a feed.\n\nIf this journal later lives on a subdomain, the reading side can stay as it is. The desk does not need to travel with it.",
+		createdAt: "2026-04-15T11:20:00Z",
+		authorId: "user-2",
+	},
+	{
+		id: "post-5",
+		title: "Evening pages",
+		body: "Some entries are only a few paragraphs because that is all the evening held. The type is large enough to slow the eye. The page is narrow enough that a sentence has to finish before another begins.\n\nThis is not a newsletter and not quite a diary. It is a place to put the sentences you want to find again.",
+		createdAt: "2026-04-18T21:00:00Z",
+		authorId: "user-1",
+	},
 ];
 
-let nextPostId = 4;
+let nextPostId = 6;
 
 const typeDefs = readFileSync(
 	join(dirname(fileURLToPath(import.meta.url)), "schema.graphql"),
@@ -58,7 +72,8 @@ const typeDefs = readFileSync(
 
 const resolvers = {
 	Query: {
-		posts: () => posts,
+		posts: () =>
+			[...posts].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)),
 		post: (_, { id }) => posts.find((p) => p.id === id) || null,
 		me: () => users[0],
 	},

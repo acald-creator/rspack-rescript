@@ -14,8 +14,13 @@ module Types = {
     @live id: string,
     title: string,
   }
+  and response_posts = {
+    @live id: string,
+    title: string,
+  }
   type response = {
     post: option<response_post>,
+    posts: array<response_posts>,
   }
   @live
   type rawResponse = response
@@ -146,6 +151,19 @@ v6 = {
   "kind": "ScalarField",
   "name": "name",
   "storageKey": null
+},
+v7 = {
+  "alias": null,
+  "args": null,
+  "concreteType": "Post",
+  "kind": "LinkedField",
+  "name": "posts",
+  "plural": true,
+  "selections": [
+    (v2/*: any*/),
+    (v3/*: any*/)
+  ],
+  "storageKey": null
 };
 return {
   "fragment": {
@@ -180,7 +198,8 @@ return {
           }
         ],
         "storageKey": null
-      }
+      },
+      (v7/*: any*/)
     ],
     "type": "Query",
     "abstractKey": null
@@ -218,16 +237,17 @@ return {
           }
         ],
         "storageKey": null
-      }
+      },
+      (v7/*: any*/)
     ]
   },
   "params": {
-    "cacheID": "844424554a1ba76e9ca9a469aa84c744",
+    "cacheID": "e35d96e24ea729a292182c7a90aee890",
     "id": null,
     "metadata": {},
     "name": "PostPageQuery",
     "operationKind": "query",
-    "text": "query PostPageQuery(\n  $id: ID!\n) {\n  post(id: $id) {\n    id\n    title\n    body\n    createdAt\n    author {\n      name\n      id\n    }\n  }\n}\n"
+    "text": "query PostPageQuery(\n  $id: ID!\n) {\n  post(id: $id) {\n    id\n    title\n    body\n    createdAt\n    author {\n      name\n      id\n    }\n  }\n  posts {\n    id\n    title\n  }\n}\n"
   }
 };
 })() `)

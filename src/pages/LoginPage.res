@@ -46,7 +46,7 @@ let make = () => {
       </Typography.Body>
       <div className={cardStyles}>
         <Typography.Body className={css({"marginBottom": "1.5rem", "color": Color.textSecondary})}>
-          {React.string("Sign in to read the journal and write at the desk. The demo mock auto-approves OAuth 2.0 PKCE and returns a sample user.")}
+          {React.string("Reading is open. Sign in when you want to write at the desk. The demo mock auto-approves OAuth 2.0 PKCE and returns a sample user.")}
         </Typography.Body>
         <Button
           variant=#primary
