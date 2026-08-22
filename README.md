@@ -23,7 +23,7 @@ Live demo: [rspack-rescript.vercel.app](https://rspack-rescript.vercel.app)
 | Route | Description |
 |-------|-------------|
 | `/` | Journal homepage: how it works, then the stack |
-| `/components` | Component library showcase |
+| `/components` | Component library: actions, forms, feedback, editorial type |
 | `/posts` | Index of writing: title and synopsis (protected) |
 | `/posts/:id` | Full journal entry |
 | `/journal` | Author desk: read, write, and edit entries |
@@ -132,8 +132,14 @@ module PostsQuery = %relay(`
 
 - **Button** &mdash; 5 variants, 5 sizes, loading state, icon support
 - **Input** &mdash; 4 variants, 3 sizes, 4 validation states
+- **Textarea** &mdash; long-form notes with the same variants and states as Input
+- **Select** &mdash; native select with default, outlined, and flushed variants
+- **Switch** &mdash; accessible toggle with optional label
 - **Card** &mdash; 3 variants with Header/Body/Footer
 - **Typography** &mdash; Display, Heading, Body, Caption, Overline
+- **Alert** &mdash; info, success, warning, and error feedback
+- **Tabs** &mdash; tablist and panels for grouping the kit
+- **Skeleton** &mdash; loading placeholders (line, title, block, circle)
 - **Avatar** &mdash; Initials fallback, 3 sizes
 - **Badge** &mdash; 5 semantic variants
 - **Blockquote** &mdash; Serif italic with attribution
@@ -144,7 +150,7 @@ module PostsQuery = %relay(`
 - **Biome** for linting and formatting
 - **Husky** pre-commit hooks (format + lint)
 - **Commitizen** with commitlint for conventional commits
-- **Vitest** with React Testing Library (24 tests)
+- **Vitest** with React Testing Library
 
 ## Deployment
 

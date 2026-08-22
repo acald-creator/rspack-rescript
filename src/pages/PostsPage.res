@@ -1,6 +1,8 @@
 open Emotion.Css
 open Emotion.Utils
 
+module Skeleton = Skeleton.Skeleton
+
 module PostsQuery = %relay(`
   query PostsPageQuery {
     posts {
@@ -177,7 +179,12 @@ let make = () => {
     </div>
     <RescriptReactErrorBoundary fallback={_ => <ServerUnavailable />}>
       <React.Suspense
-        fallback={<Typography.Body className={css({"color": Color.textSecondary})}> {React.string("Loading...")} </Typography.Body>}>
+        fallback={<div className={css({"display": "flex", "flexDirection": "column", "gap": "2rem"})}>
+          <Skeleton variant=#title width="40%" />
+          <Skeleton.Stack count=3 />
+          <Skeleton variant=#title width="55%" />
+          <Skeleton.Stack count=2 />
+        </div>}>
         <PostsList />
       </React.Suspense>
     </RescriptReactErrorBoundary>

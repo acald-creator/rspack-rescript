@@ -135,6 +135,10 @@ let injectGlobalStyles = () => {
       border: 0;
     }
 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
