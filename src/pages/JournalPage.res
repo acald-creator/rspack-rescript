@@ -45,12 +45,20 @@ module UpdatePostMutation = %relay(`
 
 module Typography = Typography.Typography
 module Button = Button.Button
+module Alert = Alert.Alert
+module Skeleton = Skeleton.Skeleton
 
 module Desk = {
 
 type selection =
   | NewEntry
   | Existing(string)
+
+type notice =
+  | Quiet
+  | Saved
+  | EmptyFields
+  | SaveFailed
 
 let inputValue: ReactEvent.Form.t => string = %raw(`function(evt) { return evt.target.value }`)
 
@@ -95,7 +103,7 @@ let make = () => {
 
   let (title, setTitle) = React.useState(() => "")
   let (body, setBody) = React.useState(() => "")
-  let (status, setStatus) = React.useState(() => "")
+  let (notice, setNotice) = React.useState(() => Quiet)
 
   let selectionKey = switch selection {
   | NewEntry => "new"
@@ -107,12 +115,12 @@ let make = () => {
     | (NewEntry, _) => {
         setTitle(_ => "")
         setBody(_ => "")
-        setStatus(_ => "")
+        setNotice(_ => Quiet)
       }
     | (Existing(_), Some(post)) => {
         setTitle(_ => post.title)
         setBody(_ => post.body)
-        setStatus(_ => "")
+        setNotice(_ => Quiet)
       }
     | (Existing(_), None) => ()
     }
@@ -125,7 +133,7 @@ let make = () => {
     let nextTitle = title->String.trim
     let nextBody = body->String.trim
     if nextTitle === "" || nextBody === "" {
-      setStatus(_ => "Title and entry both need a little ink.")
+      setNotice(_ => EmptyFields)
     } else {
       switch selection {
       | NewEntry =>
@@ -133,16 +141,16 @@ let make = () => {
           ~variables={title: nextTitle, body: nextBody},
           ~updater=prependCreatedPost,
           ~onCompleted=(response, _errors) => {
-            setStatus(_ => "Saved.")
+            setNotice(_ => Saved)
             RescriptReactRouter.push("/journal/" ++ response.createPost.id)
           },
-          ~onError=_ => setStatus(_ => "Could not save this entry."),
+          ~onError=_ => setNotice(_ => SaveFailed),
         )->ignore
       | Existing(id) =>
         updatePost(
           ~variables={id, title: nextTitle, body: nextBody},
-          ~onCompleted=(_response, _errors) => setStatus(_ => "Saved."),
-          ~onError=_ => setStatus(_ => "Could not save this entry."),
+          ~onCompleted=(_response, _errors) => setNotice(_ => Saved),
+          ~onError=_ => setNotice(_ => SaveFailed),
         )->ignore
       }
     }
@@ -363,6 +371,23 @@ let make = () => {
           }}
         </div>
       </div>
+      {switch notice {
+      | Quiet => React.null
+      | Saved =>
+        <div className={css({"padding": "0 1.5rem 5.5rem"})}>
+          <Alert variant=#success> {React.string("Saved.")} </Alert>
+        </div>
+      | EmptyFields =>
+        <div className={css({"padding": "0 1.5rem 5.5rem"})}>
+          <Alert variant=#warning>
+            {React.string("Title and entry both need a little ink.")}
+          </Alert>
+        </div>
+      | SaveFailed =>
+        <div className={css({"padding": "0 1.5rem 5.5rem"})}>
+          <Alert variant=#error> {React.string("Could not save this entry.")} </Alert>
+        </div>
+      }}
       <div className={toolbarStyles}>
         <div className={toolbarInnerStyles}>
           <Button size=#sm variant=#ghost onClick={_ => RescriptReactRouter.push("/posts")}>
@@ -371,9 +396,6 @@ let make = () => {
           <Button size=#sm variant=#primary disabled=saving onClick={handleSave}>
             {React.string(saving ? "Saving…" : "Save")}
           </Button>
-          {status === ""
-            ? React.null
-            : <Typography.Caption> {React.string(status)} </Typography.Caption>}
         </div>
       </div>
     </section>
@@ -391,10 +413,9 @@ let make = () => {
         </Typography.Body>
       </div>}>
     <React.Suspense
-      fallback={<div className={css({"padding": "4rem 1.5rem"})}>
-        <Typography.Body className={css({"color": Color.textSecondary})}>
-          {React.string("Opening the desk...")}
-        </Typography.Body>
+      fallback={<div className={css({"padding": "4rem 1.5rem", "maxWidth": "40rem"})}>
+        <Skeleton variant=#title />
+        <Skeleton.Stack count=4 className={css({"marginTop": "1.25rem"})} />
       </div>}>
       <Desk />
     </React.Suspense>
