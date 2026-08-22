@@ -117,6 +117,58 @@ describe("mock OAuth + GraphQL server", () => {
 		expect(response.status).toBe(400);
 	});
 
+	it("creates and updates a post", async () => {
+		const createResponse = await fetch(`http://127.0.0.1:${port}/graphql`, {
+			method: "POST",
+			headers: {
+				"content-type": "application/json",
+				origin: "http://localhost:8080",
+			},
+			body: JSON.stringify({
+				query: `
+          mutation {
+            createPost(title: "Desk notes", body: "Written from the journal.") {
+              id
+              title
+              body
+            }
+          }
+        `,
+			}),
+		});
+		expect(createResponse.status).toBe(200);
+		const created = await createResponse.json();
+		const id = created.data.createPost.id;
+		expect(created.data.createPost.title).toBe("Desk notes");
+
+		const updateResponse = await fetch(`http://127.0.0.1:${port}/graphql`, {
+			method: "POST",
+			headers: {
+				"content-type": "application/json",
+				origin: "http://localhost:8080",
+			},
+			body: JSON.stringify({
+				query: `
+          mutation ($id: ID!) {
+            updatePost(id: $id, title: "Desk notes, revised", body: "Edited on the desk.") {
+              id
+              title
+              body
+            }
+          }
+        `,
+				variables: { id },
+			}),
+		});
+		expect(updateResponse.status).toBe(200);
+		const updated = await updateResponse.json();
+		expect(updated.data.updatePost).toMatchObject({
+			id,
+			title: "Desk notes, revised",
+			body: "Edited on the desk.",
+		});
+	});
+
 	it("serves GraphQL posts", async () => {
 		const response = await fetch(`http://127.0.0.1:${port}/graphql`, {
 			method: "POST",

@@ -29,21 +29,21 @@ const posts = [
 	{
 		id: "post-1",
 		title: "Getting Started with ReScript",
-		body: "ReScript is a robustly typed language that compiles to efficient and human-readable JavaScript. It comes with a lightning fast compiler toolchain that scales to any codebase size.",
+		body: "ReScript is a robustly typed language that compiles to efficient and human-readable JavaScript. It comes with a lightning fast compiler toolchain that scales to any codebase size.\n\nThe type system stays out of the way until you need it, which makes it a good fit for a small journal as much as a large product. This template uses that compiler, then lets React and Relay handle the rest of the page.",
 		createdAt: "2026-04-10T10:00:00Z",
 		authorId: "user-1",
 	},
 	{
 		id: "post-2",
 		title: "Building with Rspack",
-		body: "Rspack is a high performance JavaScript bundler written in Rust. It offers strong compatibility with the webpack ecosystem while providing significantly better build performance.",
+		body: "Rspack is a high performance JavaScript bundler written in Rust. It offers strong compatibility with the webpack ecosystem while providing significantly better build performance.\n\nHot reload stays snappy even when the design system and Relay artifacts grow. For a writing desk, that means the editor can stay open while the GraphQL mock and the page update together.",
 		createdAt: "2026-04-11T14:30:00Z",
 		authorId: "user-2",
 	},
 	{
 		id: "post-3",
 		title: "Emotion CSS-in-JS Patterns",
-		body: "Emotion is a performant and flexible CSS-in-JS library. It allows you to style applications with string or object styles and has a predictable composition model.",
+		body: "Emotion is a performant and flexible CSS-in-JS library. It allows you to style applications with string or object styles and has a predictable composition model.\n\nThis journal uses Cosmonexus tokens through nova-emotion, so a theme toggle is just a data-theme attribute. The reading pane and the writing desk share those same surfaces and type sizes.",
 		createdAt: "2026-04-12T09:15:00Z",
 		authorId: "user-1",
 	},
@@ -72,6 +72,15 @@ const resolvers = {
 				authorId: "user-1",
 			};
 			posts.unshift(post);
+			return post;
+		},
+		updatePost: (_, { id, title, body }) => {
+			const post = posts.find((p) => p.id === id);
+			if (!post) {
+				return null;
+			}
+			post.title = title;
+			post.body = body;
 			return post;
 		},
 	},

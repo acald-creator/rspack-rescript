@@ -19,7 +19,7 @@ module PostItem = {
   module Typography = Typography.Typography
 
   @react.component
-  let make = (~title, ~body, ~authorName, ~createdAt) => {
+  let make = (~id, ~title, ~body, ~authorName, ~createdAt) => {
     let itemStyles = css({
       "borderBottom": `1px solid ${Color.border}`,
       "paddingBottom": "2rem",
@@ -38,18 +38,46 @@ module PostItem = {
       "fontSize": "0.75rem",
     })
 
+    let handleOpen = (evt: ReactEvent.Mouse.t) => {
+      evt->ReactEvent.Mouse.preventDefault
+      RescriptReactRouter.push("/posts/" ++ id)
+    }
+
     <article className={itemStyles}>
       <div className={metaStyles}>
         <Typography.Overline> {React.string(authorName)} </Typography.Overline>
         <span className={dotStyles}> {React.string({`\u00B7`})} </span>
-        <Typography.Overline> {React.string(createdAt)} </Typography.Overline>
+        <Typography.Overline> {React.string(DateFormat.formatShort(createdAt))} </Typography.Overline>
       </div>
-      <Typography.Heading level=#h2 size=#"2xl">
-        {React.string(title)}
-      </Typography.Heading>
-      <Typography.Body className={css({"color": Color.textSecondary, "margin": "0"})}>
-        {React.string(body)}
+      <a
+        href={"/posts/" ++ id}
+        onClick={handleOpen}
+        className={css({
+          "color": "inherit",
+          "textDecoration": "none",
+        })}>
+        <Typography.Heading level=#h2 size=#"2xl">
+          {React.string(title)}
+        </Typography.Heading>
+      </a>
+      <Typography.Body className={css({"color": Color.textSecondary, "margin": "0.75rem 0 0"})}>
+        {React.string(Excerpt.fromBody(body))}
       </Typography.Body>
+      <a
+        href={"/posts/" ++ id}
+        onClick={handleOpen}
+        className={css({
+          "display": "inline-block",
+          "marginTop": "1rem",
+          "color": Color.primary,
+          "fontSize": "0.75rem",
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase",
+          "textDecoration": "none",
+          "fontWeight": "600",
+        })}>
+        {React.string("Continue reading")}
+      </a>
     </article>
   }
 }
@@ -66,6 +94,7 @@ module PostsList = {
       ->Array.map(post => {
         <PostItem
           key={post.id}
+          id={post.id}
           title={post.title}
           body={post.body}
           authorName={post.author.name}
@@ -120,9 +149,32 @@ let make = () => {
   })
 
   <div className={containerStyles}>
-    <Typography.Overline className={css({"marginBottom": "2rem"})}>
-      {React.string("Recent Writing")}
-    </Typography.Overline>
+    <div
+      className={css({
+        "display": "flex",
+        "justifyContent": "space-between",
+        "alignItems": "flex-end",
+        "gap": "1rem",
+        "marginBottom": "2rem",
+      })}>
+      <Typography.Overline> {React.string("Recent Writing")} </Typography.Overline>
+      <a
+        href="/journal"
+        onClick={evt => {
+          evt->ReactEvent.Mouse.preventDefault
+          RescriptReactRouter.push("/journal")
+        }}
+        className={css({
+          "color": Color.primary,
+          "fontSize": "0.75rem",
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase",
+          "textDecoration": "none",
+          "fontWeight": "600",
+        })}>
+        {React.string("Write in the journal")}
+      </a>
+    </div>
     <RescriptReactErrorBoundary fallback={_ => <ServerUnavailable />}>
       <React.Suspense
         fallback={<Typography.Body className={css({"color": Color.textSecondary})}> {React.string("Loading...")} </Typography.Body>}>

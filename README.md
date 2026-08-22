@@ -22,7 +22,9 @@ A production-ready template for building modern web applications with ReScript, 
 |-------|-------------|
 | `/` | Editorial homepage with stack overview |
 | `/components` | Component library showcase |
-| `/posts` | Blog posts fetched via Relay (protected, requires auth) |
+| `/posts` | Index of writing: title and synopsis (protected) |
+| `/posts/:id` | Full journal entry |
+| `/journal` | Author desk: read, write, and edit entries |
 | `/login` | OAuth 2.0 PKCE sign-in |
 
 ![Components page](docs/screenshots/components.png)
