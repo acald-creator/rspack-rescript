@@ -1,4 +1,4 @@
-# Copilot Instructions for rspack-rescript
+# Copilot Instructions for The Journal
 
 ## Architecture Overview
 This is a ReScript + React application bundled with Rspack, using Emotion for CSS-in-JS styling. ReScript compiles `.res` files to `.bs.js` ES6 modules in-source, which Rspack then bundles for the web. The app is a simple single-page React app with no routing, API calls, or complex state management.

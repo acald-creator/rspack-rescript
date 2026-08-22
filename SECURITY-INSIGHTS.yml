@@ -1,10 +1,10 @@
 header:
   schema-version: "1.0.0"
-  last-updated: "2026-08-21"
-  last-reviewed: "2026-08-21"
+  last-updated: "2026-08-22"
+  last-reviewed: "2026-08-22"
   commit-hash: ""
-  project-url: "https://github.com/acald-creator/rspack-rescript"
-  changelog: "https://github.com/acald-creator/rspack-rescript/releases"
+  project-url: "https://github.com/acald-creator/the-journal"
+  changelog: "https://github.com/acald-creator/the-journal/releases"
 
 project-lifecycle:
   status: "active"
@@ -20,17 +20,17 @@ contribution-policy:
         - "/"
 
 distribution-points:
-  - "https://github.com/acald-creator/rspack-rescript"
+  - "https://github.com/acald-creator/the-journal"
 
 security-artifacts:
   self-assessment:
     - comment: "See SECURITY.md for the security policy."
       evidence-url:
-        - "https://github.com/acald-creator/rspack-rescript/blob/main/SECURITY.md"
+        - "https://github.com/acald-creator/the-journal/blob/main/SECURITY.md"
 
 security-contacts:
   - type: "other"
-    value: "https://github.com/acald-creator/rspack-rescript/security/advisories/new"
+    value: "https://github.com/acald-creator/the-journal/security/advisories/new"
 
 security-testing:
   - tool-type: "sca"
@@ -57,5 +57,5 @@ security-testing:
 
 vulnerability-reporting:
   accepts-vulnerability-reports: true
-  security-policy: "https://github.com/acald-creator/rspack-rescript/blob/main/SECURITY.md"
+  security-policy: "https://github.com/acald-creator/the-journal/blob/main/SECURITY.md"
   comment: "Report vulnerabilities via GitHub Security Advisories. Do not open a public issue."

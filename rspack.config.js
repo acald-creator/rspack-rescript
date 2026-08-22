@@ -20,7 +20,7 @@ module.exports = {
 				process.env.GRAPHQL_ENDPOINT || "",
 			),
 			"process.env.OAUTH_CLIENT_ID": JSON.stringify(
-				process.env.OAUTH_CLIENT_ID || "rspack-rescript-template",
+				process.env.OAUTH_CLIENT_ID || "the-journal",
 			),
 		}),
 		!isProduction && new ReactRefreshPlugin(),

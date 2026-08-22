@@ -12,7 +12,7 @@ If you discover a security vulnerability in this project, please report it
 responsibly. **Do not open a public issue.**
 
 1. Report the issue privately via
-   [GitHub Security Advisories](https://github.com/acald-creator/rspack-rescript/security/advisories/new).
+   [GitHub Security Advisories](https://github.com/acald-creator/the-journal/security/advisories/new).
 2. Include a description of the vulnerability, steps to reproduce, and any
    potential impact.
 3. You will receive an acknowledgment within **72 hours**.
