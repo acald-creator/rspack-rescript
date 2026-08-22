@@ -1,6 +1,8 @@
-# Rspack + ReScript Template
+# The Journal
 
-A production-ready template for building modern web applications with ReScript, Rspack, React 19, Relay, and Emotion CSS-in-JS. Editorial design with Playfair Display serif typography.
+A signed-in journal: browse titles and synopses, read a full entry, then write or revise at the author desk. Built with ReScript, Rspack, React 19, Relay, and Cosmonexus tokens, with Playfair Display for the editorial type.
+
+Live demo: [rspack-rescript.vercel.app](https://rspack-rescript.vercel.app)
 
 ![Home page](docs/screenshots/home.png)
 
@@ -81,8 +83,9 @@ This starts three processes concurrently:
 
 ```
 src/
-  pages/            # Route pages (Home, Components, Posts, Login)
+  pages/            # Route pages (Home, Posts, Post, Journal, Login, Components)
   components/       # UI components (Button, Card, Input, Typography, ...)
+  lib/              # Shared helpers (date formatting, synopses)
   styles/           # Design system (Theme, GlobalStyles, Layout)
   bindings/         # JS library bindings (Emotion, OAuthPkce)
   context/          # React contexts (AuthContext)
@@ -104,13 +107,13 @@ OAuth 2.0 Authorization Code + PKCE flow (demo mock, auto-approves):
 2. Browser redirects to the mock `/oauth/authorize`
 3. Mock auto-approves and redirects to `/callback?code=...&state=...`
 4. `CallbackPage` validates state, exchanges the code, then calls `/oauth/userinfo`
-5. User is authenticated and can access `/posts`
+5. User is authenticated and can access `/posts` and `/journal`
 
 ![Sign in page](docs/screenshots/posts.png)
 
 ### Data fetching
 
-Posts are fetched via Relay using a `%relay` query that compiles at build time. The mock GraphQL server provides User and Post types with in-memory data.
+Posts are fetched via Relay using a `%relay` query that compiles at build time. The mock GraphQL server provides User and Post types with in-memory data, plus `createPost` and `updatePost` for the author desk.
 
 ```rescript
 module PostsQuery = %relay(`
@@ -141,13 +144,13 @@ module PostsQuery = %relay(`
 - **Biome** for linting and formatting
 - **Husky** pre-commit hooks (format + lint)
 - **Commitizen** with commitlint for conventional commits
-- **Vitest** with React Testing Library (18 tests)
+- **Vitest** with React Testing Library (24 tests)
 
 ## Deployment
 
 The SPA and the demo GraphQL/OAuth mock both deploy on [Vercel](https://vercel.com). Production and preview builds call `/graphql` and `/oauth/*` on the current origin; Vercel rewrites those to a serverless function. Locally the app still uses `http://localhost:4000`.
 
-The mock auto-approves PKCE login and returns Alice Chen. It is a template demo, not a real identity provider.
+The mock auto-approves PKCE login and returns Alice Chen. It is a demo identity provider, not a real one.
 
 Optional env vars:
 
