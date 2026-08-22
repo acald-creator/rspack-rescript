@@ -8,6 +8,9 @@ const isProduction = process.env.NODE_ENV === "production";
 module.exports = {
 	plugins: [
 		new rspack.HtmlRspackPlugin({ template: "./index.html" }),
+		new rspack.CopyRspackPlugin({
+			patterns: [{ from: "theme-boot.js" }],
+		}),
 		new rspack.DefinePlugin({
 			"process.env.NODE_ENV": JSON.stringify(
 				isProduction ? "production" : "development",
