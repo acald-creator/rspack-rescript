@@ -21,8 +21,9 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
+		"@cosmonexus/design-tokens": "file:../cosmonexus/packages/design-tokens",
+		"@cosmonexus/nova-emotion": "file:../cosmonexus/packages/nova-emotion",
 		"@emotion/css": "^11.13.5",
-		"@emotion/server": "^11.11.0",
 		"@rescript/core": "1.6.1",
 		"@rescript/react": "0.14.2",
 		"react": "^19.2.5",
@@ -43,6 +44,7 @@
 		"@svgr/webpack": "^8.1.0",
 		"@testing-library/dom": "^10.4.1",
 		"@testing-library/jest-dom": "^6.9.1",
+		"@cosmonexus/tsconfig": "file:../cosmonexus/packages/tsconfig",
 		"@testing-library/react": "^16.3.2",
 		"@types/react": "^19.2.14",
 		"@types/react-dom": "^19.2.3",
@@ -61,6 +63,10 @@
 		"commitizen": {
 			"path": "@commitlint/cz-commitlint"
 		}
+	},
+	"overrides": {
+		"@cosmonexus/design-tokens": "file:../cosmonexus/packages/design-tokens",
+		"@cosmonexus/tsconfig": "file:../cosmonexus/packages/tsconfig"
 	},
 	"trustedDependencies": [
 		"rescript-relay"

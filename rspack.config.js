@@ -19,6 +19,9 @@ module.exports = {
 		!isProduction && new ReactRefreshPlugin(),
 	].filter(Boolean),
 	mode: isProduction ? "production" : "development",
+	experiments: {
+		css: true,
+	},
 	context: __dirname,
 	entry: {
 		main: "./src/main.bs.js",
@@ -29,6 +32,10 @@ module.exports = {
 	devtool: "source-map",
 	module: {
 		rules: [
+			{
+				test: /\.css$/i,
+				type: "css",
+			},
 			{
 				test: /\.svg$/i,
 				issuer: /\.[jt]sx?$/,

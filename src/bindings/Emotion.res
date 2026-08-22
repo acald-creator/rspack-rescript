@@ -1,24 +1,9 @@
 module Css = {
-  @module("@emotion/css") external css: {..} => string = "css"
-  @module("@emotion/css") external rawCss: string => string = "css"
-  @module("@emotion/css") external keyframes: {..} => string = "keyframes"
-  @module("@emotion/css") external cx: array<string> => string = "cx"
-  @module("@emotion/css") external injectGlobal: string => unit = "injectGlobal"
-  @module("@emotion/css") external cache: {..} = "cache"
-  @module("@emotion/css") external hydrate: array<string> => unit = "hydrate"
-  @module("@emotion/css") external getRegisteredStyles: unit => array<string> = "getRegisteredStyles"
-  @module("@emotion/css") external flush: unit => unit = "flush"
-
-  // Additional emotion/css APIs
-  @module("@emotion/css") external merge: array<string> => string = "merge"
-  @module("@emotion/css") external sheet: {..} = "sheet"
-}
-
-module Server = {
-  @module("@emotion/server")
-  external renderStylesToString: string => string = "renderStylesToString"
-  @module("@emotion/server")
-  external extractCritical: string => {..} = "extractCritical"
+  let css = NovaEmotion.css
+  let rawCss = NovaEmotion.rawCss
+  let keyframes = NovaEmotion.keyframes
+  let cx = NovaEmotion.cx
+  let injectGlobal = NovaEmotion.injectGlobal
 }
 
 // Utility helpers for common CSS patterns
@@ -110,19 +95,19 @@ module Utils = {
       | "0" => "0"
       | "px" => "1px"
       | "0.5" => "0.125rem"
-      | "1" => "0.25rem"
+      | "1" => NovaEmotion.theme.space.s1
       | "1.5" => "0.375rem"
-      | "2" => "0.5rem"
+      | "2" => NovaEmotion.theme.space.s2
       | "2.5" => "0.625rem"
-      | "3" => "0.75rem"
+      | "3" => NovaEmotion.theme.space.s3
       | "3.5" => "0.875rem"
-      | "4" => "1rem"
-      | "5" => "1.25rem"
-      | "6" => "1.5rem"
+      | "4" => NovaEmotion.theme.space.s4
+      | "5" => NovaEmotion.theme.space.s5
+      | "6" => NovaEmotion.theme.space.s6
       | "7" => "1.75rem"
-      | "8" => "2rem"
+      | "8" => NovaEmotion.theme.space.s8
       | "9" => "2.25rem"
-      | "10" => "2.5rem"
+      | "10" => NovaEmotion.theme.space.s10
       | "12" => "3rem"
       | "14" => "3.5rem"
       | "16" => "4rem"
@@ -213,14 +198,14 @@ module Utils = {
     let getRadius = (size) => {
       switch size {
       | "none" => "0"
-      | "sm" => "0.125rem"
+      | "sm" => NovaEmotion.theme.radius.sm
       | "base" => "0.25rem"
-      | "md" => "0.375rem"
-      | "lg" => "0.5rem"
+      | "md" => NovaEmotion.theme.radius.md
+      | "lg" => NovaEmotion.theme.radius.lg
       | "xl" => "0.75rem"
       | "2xl" => "1rem"
       | "3xl" => "1.5rem"
-      | "full" => "9999px"
+      | "full" => NovaEmotion.theme.radius.full
       | _ => "0.25rem" // default
       }
     }
@@ -248,7 +233,7 @@ module Utils = {
       | "none" => "none"
       | "sm" => "0 1px 2px 0 rgb(0 0 0 / 0.05)"
       | "base" => "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)"
-      | "md" => "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)"
+      | "md" => NovaEmotion.theme.shadow.md
       | "lg" => "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
       | "xl" => "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
       | "2xl" => "0 25px 50px -12px rgb(0 0 0 / 0.25)"
@@ -281,9 +266,9 @@ module Utils = {
     let getDuration = (duration) => {
       switch duration {
       | "fastest" => "150ms"
-      | "fast" => "200ms"
-      | "normal" => "300ms"
-      | "slow" => "500ms"
+      | "fast" => NovaEmotion.theme.transition.fast
+      | "normal" => NovaEmotion.theme.transition.normal
+      | "slow" => NovaEmotion.theme.transition.slow
       | "slowest" => "800ms"
       | _ => "300ms"
       }
@@ -294,8 +279,8 @@ module Utils = {
       | "linear" => "linear"
       | "ease" => "ease"
       | "ease-in" => "ease-in"
-      | "ease-out" => "ease-out"
-      | "ease-in-out" => "ease-in-out"
+      | "ease-out" => NovaEmotion.theme.easing.out
+      | "ease-in-out" => NovaEmotion.theme.easing.inOut
       | "bounce" => "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
       | _ => "ease-out"
       }
@@ -355,21 +340,3 @@ module Animations = {
     "100%": {"transform": "scale(1)"}
   })
 }
-
-// If you add @emotion/styled, uncomment and use:
-/*
-module Styled = {
-  @module("@emotion/styled") external styled: 'a => 'a = "default"
-  // Example: let Div = styled("div")
-}
-*/
-
-// If you add @emotion/react, uncomment and use:
-/*
-module React = {
-  @module("@emotion/react") external css: {..} => {..} = "css"
-  @module("@emotion/react") external keyframes: {..} => string = "keyframes"
-  @module("@emotion/react") external Global: {..} => React.element = "Global"
-  @module("@emotion/react") external ThemeProvider: {..} => React.element = "ThemeProvider"
-}
-*/

@@ -13,7 +13,12 @@
 		}
 	],
 	"suffix": ".bs.js",
-	"dependencies": ["@rescript/core", "@rescript/react", "rescript-relay"],
+	"dependencies": [
+		"@rescript/core",
+		"@rescript/react",
+		"rescript-relay",
+		"@cosmonexus/nova-emotion"
+	],
 	"ppx-flags": ["rescript-relay/ppx"],
 	"jsx": {
 		"version": 4,
