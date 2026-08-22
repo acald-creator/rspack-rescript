@@ -1,8 +1,5 @@
 open Emotion.Css
 
-// Initialize global styles
-let _ = GlobalStyles.initialize()
-
 Emotion.Css.injectGlobal(`
 #root {
   width: 100%;

@@ -1,9 +1,8 @@
-// Simplified global styles for initial implementation
 open Emotion.Css
+open Theme
 
 let injectGlobalStyles = () => {
   injectGlobal(`
-    /* CSS Reset and Global Styles */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -17,21 +16,20 @@ let injectGlobalStyles = () => {
     }
 
     body {
-      font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-      font-size: 1.0625rem;
+      font-family: ${Theme.Typography.fontFamily["sans"]};
+      font-size: ${Theme.Typography.fontSize["base"]};
       font-weight: 400;
-      line-height: 1.75;
-      color: #ece4d8;
-      background-color: #1a1816;
+      line-height: ${Theme.Typography.lineHeight["normal"]};
+      color: ${Theme.Colors.text["primary"]};
+      background-color: ${Theme.Colors.background["primary"]};
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Typography Elements */
     h1, h2, h3, h4, h5, h6 {
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      color: #ece4d8;
+      font-family: ${Theme.Typography.fontFamily["serif"]};
+      color: ${Theme.Colors.text["primary"]};
       font-weight: 400;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -47,45 +45,43 @@ let injectGlobalStyles = () => {
 
     p {
       margin-bottom: 1rem;
-      color: #ece4d8;
+      color: ${Theme.Colors.text["primary"]};
     }
 
-    /* Link Styles */
     a {
-      color: #c8a45c;
+      color: ${Theme.Colors.brand["primary"]};
       text-decoration: none;
       font-weight: 500;
-      transition: color 200ms ease-out;
+      transition: color ${Theme.Animations.duration["fast"]} ${Theme.Animations.easing["ease-out"]};
     }
 
     a:hover {
-      color: #dfc088;
+      color: ${Theme.Colors.brand["primary-light"]};
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     a:focus {
-      outline: 2px solid #c8a45c;
-      outline-offset: 2px;
-      border-radius: 0.125rem;
+      outline: none;
+      box-shadow: ${Theme.Shadows.colored["primary"]};
+      border-radius: ${Theme.Borders.radius["sm"]};
     }
 
-    /* Code Elements */
     code {
-      font-family: 'Fira Code', Monaco, 'Cascadia Code', monospace;
+      font-family: ${Theme.Typography.fontFamily["mono"]};
       font-size: 0.875em;
-      background-color: #242120;
+      background-color: ${Theme.Colors.background["elevated"]};
       padding: 0.25rem 0.5rem;
-      border-radius: 0.125rem;
-      border: 1px solid #33302c;
+      border-radius: ${Theme.Borders.radius["sm"]};
+      border: 1px solid ${Theme.Colors.border["default"]};
     }
 
     pre {
-      font-family: 'Fira Code', Monaco, 'Cascadia Code', monospace;
-      background-color: #242120;
+      font-family: ${Theme.Typography.fontFamily["mono"]};
+      background-color: ${Theme.Colors.background["elevated"]};
       padding: 1rem;
-      border-radius: 0.375rem;
-      border: 1px solid #33302c;
+      border-radius: ${Theme.Borders.radius["md"]};
+      border: 1px solid ${Theme.Colors.border["default"]};
       overflow-x: auto;
       margin-bottom: 1rem;
     }
@@ -96,7 +92,6 @@ let injectGlobalStyles = () => {
       border: none;
     }
 
-    /* Form Elements */
     input, textarea, select, button {
       font-family: inherit;
       font-size: inherit;
@@ -110,25 +105,24 @@ let injectGlobalStyles = () => {
     }
 
     input, textarea, select {
-      background-color: #141210;
-      border: 1px solid #33302c;
-      border-radius: 0.375rem;
+      background-color: ${Theme.Colors.background["secondary"]};
+      border: 1px solid ${Theme.Colors.border["default"]};
+      border-radius: ${Theme.Borders.radius["md"]};
       padding: 0.5rem 0.75rem;
-      color: #ece4d8;
-      transition: all 200ms ease-out;
+      color: ${Theme.Colors.text["primary"]};
+      transition: all ${Theme.Animations.duration["fast"]} ${Theme.Animations.easing["ease-out"]};
     }
 
     input:focus, textarea:focus, select:focus {
       outline: none;
-      border-color: #c8a45c;
-      box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.25);
+      border-color: ${Theme.Colors.brand["primary"]};
+      box-shadow: ${Theme.Shadows.colored["primary"]};
     }
 
     input::placeholder, textarea::placeholder {
-      color: #7a7268;
+      color: ${Theme.Colors.placeholder};
     }
 
-    /* Utility Classes */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -141,7 +135,6 @@ let injectGlobalStyles = () => {
       border: 0;
     }
 
-    /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -153,5 +146,4 @@ let injectGlobalStyles = () => {
   `)
 }
 
-// Call this function to inject the global styles
 let initialize = injectGlobalStyles

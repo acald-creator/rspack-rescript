@@ -1,6 +1,8 @@
+%%raw(`import "@cosmonexus/design-tokens/css"`)
+%%raw(`import "@cosmonexus/design-tokens/css/dark"`)
+
 open App
 
-// Initialize design system global styles
 GlobalStyles.initialize()
 
 ReactDOM.querySelector("#root")

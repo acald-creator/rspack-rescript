@@ -1,8 +1,8 @@
-import { createSchema, createYoga } from "graphql-yoga";
-import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { createServer } from "node:http";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createSchema, createYoga } from "graphql-yoga";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const typeDefs = readFileSync(join(__dirname, "schema.graphql"), "utf-8");
@@ -149,7 +149,8 @@ const server = createServer((req, res) => {
 	// Mock OAuth logout endpoint
 	if (url.pathname === "/oauth/logout") {
 		const postLogoutUri =
-			url.searchParams.get("post_logout_redirect_uri") || "http://localhost:8080";
+			url.searchParams.get("post_logout_redirect_uri") ||
+			"http://localhost:8080";
 		res.writeHead(302, { Location: postLogoutUri });
 		res.end();
 		return;

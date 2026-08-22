@@ -21,8 +21,9 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
+		"@cosmonexus/design-tokens": "^0.1.1",
+		"@cosmonexus/nova-emotion": "^0.1.1",
 		"@emotion/css": "^11.13.5",
-		"@emotion/server": "^11.11.0",
 		"@rescript/core": "1.6.1",
 		"@rescript/react": "0.14.2",
 		"react": "^19.2.5",
@@ -33,7 +34,7 @@
 		"rescript-relay": "4.4.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.11",
+		"@biomejs/biome": "2.4.11",
 		"@commitlint/cli": "^20.5.0",
 		"@commitlint/config-conventional": "^20.5.0",
 		"@commitlint/cz-commitlint": "^20.5.1",
@@ -61,6 +62,10 @@
 		"commitizen": {
 			"path": "@commitlint/cz-commitlint"
 		}
+	},
+	"overrides": {
+		"webpack-dev-server": "5.2.6",
+		"uuid": "11.1.1"
 	},
 	"trustedDependencies": [
 		"rescript-relay"
