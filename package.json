@@ -22,7 +22,7 @@
 	},
 	"dependencies": {
 		"@cosmonexus/design-tokens": "^0.1.1",
-		"@cosmonexus/nova-emotion": "^0.1.0",
+		"@cosmonexus/nova-emotion": "^0.1.1",
 		"@emotion/css": "^11.13.5",
 		"@rescript/core": "1.6.1",
 		"@rescript/react": "0.14.2",

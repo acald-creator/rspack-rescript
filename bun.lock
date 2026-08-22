@@ -6,7 +6,7 @@
       "name": "rspack-rescript-react",
       "dependencies": {
         "@cosmonexus/design-tokens": "^0.1.1",
-        "@cosmonexus/nova-emotion": "^0.1.0",
+        "@cosmonexus/nova-emotion": "^0.1.1",
         "@emotion/css": "^11.13.5",
         "@rescript/core": "1.6.1",
         "@rescript/react": "0.14.2",
@@ -320,7 +320,7 @@
 
     "@cosmonexus/design-tokens": ["@cosmonexus/design-tokens@0.1.1", "", { "peerDependencies": { "@vanilla-extract/css": "^1.15.0" } }, "sha512-RuzhM7VS4l4+LnPunmaaxb89G76pmFeyX7nSFR8tOrRS4wvMgTkSLJcG0nuZYlyZHEwJ1+SoMK09PZUXpahxAg=="],
 
-    "@cosmonexus/nova-emotion": ["@cosmonexus/nova-emotion@0.1.0", "", { "dependencies": { "@cosmonexus/design-tokens": "0.1.0" }, "peerDependencies": { "@emotion/css": "^11.13.0" } }, "sha512-9HJaDX0IsH6bSBvfsYCc4qibqv9QPXX3g/bz9LNySJASO11t0Nh6AMoYUl45Rt5iBCVuY6LoCKhCzr64U04IWA=="],
+    "@cosmonexus/nova-emotion": ["@cosmonexus/nova-emotion@0.1.1", "", { "dependencies": { "@cosmonexus/design-tokens": "^0.1.1" }, "peerDependencies": { "@emotion/css": "^11.13.0" } }, "sha512-DZW4ItLstd92bo6gRyMbDzm65dMfvwIjqs1ZElArXGldIS+bAGygAGTrxPzwqkCCK4Vnn+6VlLxvY23caSWM7g=="],
 
     "@csstools/color-helpers": ["@csstools/color-helpers@6.1.1", "", {}, "sha512-gLNsunvwf3mCi5u5o46/Z/JcJMnhbHSaZ69rkgPzNM3J4s8hWwpPUQB6/tt0EDFyCiWzxANlx+2LJwpYj4zS1w=="],
 
@@ -1615,8 +1615,6 @@
     "@commitlint/is-ignored/semver": ["semver@7.8.5", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="],
 
     "@conventional-changelog/git-client/semver": ["semver@7.8.5", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="],
-
-    "@cosmonexus/nova-emotion/@cosmonexus/design-tokens": ["@cosmonexus/design-tokens@0.1.0", "", { "peerDependencies": { "@vanilla-extract/css": "^1.15.0" } }, "sha512-b8jypy5EtbKp5hcu4X12OZXfKS0bI2LUFwVp+cWpFh+gkVAXXDX50yRK9I44gZhozFOjkJX9gNkw8RmnzUd6Xw=="],
 
     "@emotion/babel-plugin/convert-source-map": ["convert-source-map@1.9.0", "", {}, "sha512-ASFBup0Mz1uyiIjANan1jzLQami9z1PoYSZCiiYW2FczPbenXc45FZdBZLzOT+r6+iciuEModtmCti+hjaAk0A=="],
 
