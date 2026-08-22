@@ -28,7 +28,7 @@
 		"@rescript/react": "0.14.2",
 		"react": "^19.2.5",
 		"react-dom": "^19.2.5",
-		"react-relay": "20.1.1",
+		"react-relay": "21.0.1",
 		"relay-runtime": "20.1.1",
 		"rescript": "12.2.0",
 		"rescript-relay": "4.4.1",
