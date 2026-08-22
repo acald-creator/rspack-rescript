@@ -33,7 +33,7 @@
 		"rescript": "12.2.0",
 		"rescript-relay": "4.4.1",
 		"graphql": "16.11.0",
-		"graphql-yoga": "5.12.0"
+		"graphql-yoga": "5.21.3"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.11",
