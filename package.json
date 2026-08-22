@@ -34,7 +34,7 @@
 		"rescript-relay": "4.4.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.11",
+		"@biomejs/biome": "2.4.11",
 		"@commitlint/cli": "^20.5.0",
 		"@commitlint/config-conventional": "^20.5.0",
 		"@commitlint/cz-commitlint": "^20.5.1",
@@ -62,6 +62,10 @@
 		"commitizen": {
 			"path": "@commitlint/cz-commitlint"
 		}
+	},
+	"overrides": {
+		"webpack-dev-server": "5.2.6",
+		"uuid": "11.1.1"
 	},
 	"trustedDependencies": [
 		"rescript-relay"

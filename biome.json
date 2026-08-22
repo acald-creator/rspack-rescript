@@ -1,5 +1,15 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.4.11/schema.json",
+	"files": {
+		"includes": [
+			"**",
+			"!**/*.bs.js",
+			"!**/dist",
+			"!**/lib",
+			"!**/__generated__",
+			"!**/node_modules"
+		]
+	},
 	"assist": { "actions": { "source": { "organizeImports": "on" } } },
 	"linter": {
 		"enabled": true,
