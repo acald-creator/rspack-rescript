@@ -26,7 +26,7 @@ Live demo: [the-journal-antonettes-projects.vercel.app](https://the-journal-anto
 |-------|-------------|
 | `/` | Journal front: latest entry and recent writing |
 | `/about` | Masthead, how reading and writing are split |
-| `/components` | Component library: actions, forms, feedback, editorial type |
+| `/components` | Component library: actions, forms, feedback, editorial type, reading pane |
 | `/posts` | Index of writing: title and synopsis |
 | `/posts/:id` | Full journal entry, with older and newer links |
 | `/journal` | Author desk: write and edit (protected) |
@@ -147,6 +147,13 @@ module PostsQuery = %relay(`
 - **Badge** &mdash; 5 semantic variants
 - **Blockquote** &mdash; Serif italic with attribution
 - **Divider** &mdash; Horizontal rule with optional label
+- **Link** &mdash; In-app and external links (inline, nav, subtle)
+- **Stack** &mdash; Vertical or horizontal gap layout
+- **FormField** &mdash; Label, hint, and error around a control
+- **Prose** &mdash; Reading measure, title, paragraphs, optional drop cap
+- **ArticleMeta** &mdash; Author, date, and optional place
+- **IconButton** &mdash; Round toolbar control with a required label
+- **Chip** &mdash; Tag or filter chip
 
 ## Code quality
 

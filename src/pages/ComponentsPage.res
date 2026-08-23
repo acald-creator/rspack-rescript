@@ -16,6 +16,13 @@ module Components = {
   module Alert = Alert.Alert
   module Tabs = Tabs.Tabs
   module Skeleton = Skeleton.Skeleton
+  module Link = Link.Link
+  module Stack = Stack.Stack
+  module FormField = FormField.FormField
+  module Prose = Prose.Prose
+  module ArticleMeta = ArticleMeta.ArticleMeta
+  module IconButton = IconButton.IconButton
+  module Chip = Chip.Chip
 }
 
 module DemoCard = {
@@ -35,24 +42,16 @@ module DemoCard = {
 module Stack = {
   @react.component
   let make = (~children) => {
-    <div className={css({"display": "flex", "flexDirection": "column", "gap": "1rem"})}>
-      {children}
-    </div>
+    <Components.Stack gap=#4> {children} </Components.Stack>
   }
 }
 
 module Row = {
   @react.component
   let make = (~children) => {
-    <div
-      className={css({
-        "display": "flex",
-        "flexWrap": "wrap",
-        "gap": "0.75rem",
-        "alignItems": "center",
-      })}>
+    <Components.Stack direction=#horizontal gap=#3 align=#center wrap=true>
       {children}
-    </div>
+    </Components.Stack>
   }
 }
 
@@ -98,6 +97,22 @@ module ActionsDemo = {
           <Components.Button variant=#outline fullWidth=true>
             {React.string("Full width")}
           </Components.Button>
+        </Stack>
+      </DemoCard>
+      <DemoCard title="Links and icon buttons">
+        <Stack>
+          <Row>
+            <Components.Link href="/posts"> {React.string("Inline link")} </Components.Link>
+            <Components.Link href="/about" variant=#nav> {React.string("Nav link")} </Components.Link>
+            <Components.Link href="/journal" variant=#subtle>
+              {React.string("Subtle link")}
+            </Components.Link>
+          </Row>
+          <Row>
+            <Components.IconButton label="New entry"> {React.string("＋")} </Components.IconButton>
+            <Components.IconButton label="Catalog" variant=#ghost> {React.string("☰")} </Components.IconButton>
+            <Components.IconButton label="Write" variant=#primary> {React.string("✎")} </Components.IconButton>
+          </Row>
         </Stack>
       </DemoCard>
     </Grid>
@@ -166,6 +181,15 @@ module FormsDemo = {
           />
           <Components.Switch checked=false disabled=true label="Archived" />
         </Stack>
+      </DemoCard>
+      <DemoCard title="Form field">
+        <Components.FormField
+          label="Dek"
+          htmlFor="dek-demo"
+          hint="A short line under the title."
+          required=true>
+          <Components.Input id="dek-demo" placeholder="The architecture of silence" />
+        </Components.FormField>
       </DemoCard>
     </Grid>
   }
@@ -251,6 +275,13 @@ module EditorialDemo = {
           {React.string("Simplicity is a prerequisite for reliability.")}
         </Components.Blockquote>
       </DemoCard>
+      <DemoCard title="Chips">
+        <Row>
+          <Components.Chip> {React.string("#thoughts")} </Components.Chip>
+          <Components.Chip active=true> {React.string("#design")} </Components.Chip>
+          <Components.Chip> {React.string("#architecture")} </Components.Chip>
+        </Row>
+      </DemoCard>
       <DemoCard title="Card variants">
         <Stack>
           <Components.Card variant=#filled padding=#sm>
@@ -274,6 +305,33 @@ module EditorialDemo = {
   }
 }
 
+module ReadingDemo = {
+  @react.component
+  let make = () => {
+    <Grid>
+      <DemoCard title="Article meta">
+        <Components.ArticleMeta
+          author="Alice Chen" date="Sunday, August 23, 2026" location="Studio"
+        />
+        <Components.Typography.Caption>
+          {React.string("Author, date, and optional place in the reading pane.")}
+        </Components.Typography.Caption>
+      </DemoCard>
+      <DemoCard title="Prose">
+        <Components.Prose dropCap=true>
+          <Components.Prose.Title> {React.string("The Architecture of Silence")} </Components.Prose.Title>
+          <Components.Prose.Paragraph>
+            {React.string("There is a specific quality to the quiet here in the early hours. It is not an absence of sound, but a presence of stillness.")}
+          </Components.Prose.Paragraph>
+          <Components.Prose.Paragraph>
+            {React.string("The stepping stones force you to look down, which naturally clears the mind of broader anxieties.")}
+          </Components.Prose.Paragraph>
+        </Components.Prose>
+      </DemoCard>
+    </Grid>
+  }
+}
+
 @react.component
 let make = () => {
   let sectionStyles = css({
@@ -290,7 +348,7 @@ let make = () => {
       size=#lg
       align=#center
       className={css({"marginTop": "1rem", "color": Color.textSecondary})}>
-      {React.string("The Journal kit: actions, forms, feedback, and editorial type.")}
+      {React.string("The Journal kit: actions, forms, feedback, editorial type, and the reading pane.")}
     </Components.Typography.Body>
     <Components.Tabs
       className={css({"marginTop": "2.5rem"})}
@@ -299,6 +357,7 @@ let make = () => {
         {id: "forms", label: "Forms", content: <FormsDemo />},
         {id: "feedback", label: "Feedback", content: <FeedbackDemo />},
         {id: "editorial", label: "Editorial", content: <EditorialDemo />},
+        {id: "reading", label: "Reading", content: <ReadingDemo />},
       ]}
     />
     <Components.Divider label="Reading type" />

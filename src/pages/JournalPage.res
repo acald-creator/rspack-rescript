@@ -47,6 +47,12 @@ module Typography = Typography.Typography
 module Button = Button.Button
 module Alert = Alert.Alert
 module Skeleton = Skeleton.Skeleton
+module Input = Input.Input
+module Textarea = Textarea.Textarea
+module FormField = FormField.FormField
+module ArticleMeta = ArticleMeta.ArticleMeta
+module IconButton = IconButton.IconButton
+module Chip = Chip.Chip
 
 module Desk = {
 
@@ -220,32 +226,12 @@ let make = () => {
   })
 
   let titleInputStyles = css({
-    "width": "100%",
-    "border": "none",
-    "outline": "none",
-    "background": "transparent",
-    "color": Color.textPrimary,
     "fontFamily": Theme.Theme.Typography.fontFamily["serif"],
     "fontSize": "clamp(2rem, 4vw, 3rem)",
     "fontWeight": "400",
     "lineHeight": "1.15",
     "letterSpacing": "-0.02em",
-    "padding": "0",
     "marginBottom": "1.5rem",
-  })
-
-  let bodyInputStyles = css({
-    "width": "100%",
-    "border": "none",
-    "outline": "none",
-    "resize": "none",
-    "background": "transparent",
-    "color": Color.textPrimary,
-    "fontFamily": Theme.Theme.Typography.fontFamily["serif"],
-    "fontSize": "1.2rem",
-    "lineHeight": "1.8",
-    "minHeight": "24rem",
-    "padding": "0",
   })
 
   let toolbarStyles = css({
@@ -280,12 +266,13 @@ let make = () => {
             {React.string(entryCount ++ (data.posts->Array.length === 1 ? " entry" : " entries"))}
           </Typography.Caption>
         </div>
-        <Button
+        <IconButton
+          label="New entry"
+          variant=#ghost
           size=#sm
-          variant=#outline
           onClick={_ => RescriptReactRouter.push("/journal/new")}>
-          {React.string("New")}
-        </Button>
+          {React.string("＋")}
+        </IconButton>
       </div>
       <div className={css({"overflowY": "auto", "flex": "1"})}>
         <a
@@ -339,34 +326,43 @@ let make = () => {
             </Typography.Body>
           | _ =>
             <>
-              <Typography.Overline className={css({"marginBottom": "1rem", "display": "block"})}>
-                {React.string(
-                  switch selectedPost {
-                  | Some(post) => DateFormat.formatLong(post.createdAt)
-                  | None => "Unpublished draft"
-                  },
-                )}
-              </Typography.Overline>
-              <input
-                className={titleInputStyles}
-                placeholder="Title"
-                ariaLabel="Entry title"
-                value={title}
-                onChange={evt => {
-                  let value = inputValue(evt)
-                  setTitle(_ => value)
+              <ArticleMeta
+                date={switch selectedPost {
+                | Some(post) => DateFormat.formatLong(post.createdAt)
+                | None => "Unpublished draft"
                 }}
               />
-              <textarea
-                className={bodyInputStyles}
-                placeholder="Write the entry…"
-                ariaLabel="Entry body"
-                value={body}
-                onChange={evt => {
-                  let value = inputValue(evt)
-                  setBody(_ => value)
-                }}
-              />
+              <Chip className={css({"marginBottom": "1.25rem"})}>
+                {React.string(selection == NewEntry ? "#draft" : "#desk")}
+              </Chip>
+              <FormField label="Title" htmlFor="entry-title" hideLabel=true>
+                <Input
+                  id="entry-title"
+                  variant=#editorial
+                  className={titleInputStyles}
+                  placeholder="Title"
+                  ariaLabel="Entry title"
+                  value={title}
+                  onChange={evt => {
+                    let value = inputValue(evt)
+                    setTitle(_ => value)
+                  }}
+                />
+              </FormField>
+              <FormField label="Entry" htmlFor="entry-body" hideLabel=true>
+                <Textarea
+                  id="entry-body"
+                  variant=#editorial
+                  placeholder="Write the entry…"
+                  ariaLabel="Entry body"
+                  value={body}
+                  rows=16
+                  onChange={evt => {
+                    let value = inputValue(evt)
+                    setBody(_ => value)
+                  }}
+                />
+              </FormField>
             </>
           }}
         </div>
@@ -390,9 +386,12 @@ let make = () => {
       }}
       <div className={toolbarStyles}>
         <div className={toolbarInnerStyles}>
-          <Button size=#sm variant=#ghost onClick={_ => RescriptReactRouter.push("/posts")}>
-            {React.string("View posts")}
-          </Button>
+          <IconButton
+            label="View posts"
+            variant=#ghost
+            onClick={_ => RescriptReactRouter.push("/posts")}>
+            {React.string("☰")}
+          </IconButton>
           <Button size=#sm variant=#primary disabled=saving onClick={handleSave}>
             {React.string(saving ? "Saving…" : "Save")}
           </Button>
