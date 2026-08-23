@@ -2,7 +2,7 @@ open Emotion.Css
 open Emotion.Utils
 
 module Textarea = {
-  type variant = [#default | #filled | #outlined | #flushed]
+  type variant = [#default | #filled | #outlined | #flushed | #editorial]
   type state = [#default | #error | #success | #warning]
 
   let baseStyles = css({
@@ -67,6 +67,23 @@ module Textarea = {
         "padding": "0.5rem 0",
         ":focus": {
           "borderBottomColor": Color.primary,
+        },
+      })
+    | #editorial =>
+      css({
+        "minHeight": "24rem",
+        "resize": "none",
+        "backgroundColor": "transparent",
+        "border": "none",
+        "borderRadius": Border.getRadius("sm"),
+        "padding": "0.2rem",
+        "marginInline": "-0.2rem",
+        "color": Color.textPrimary,
+        "fontFamily": Theme.Theme.Typography.fontFamily["serif"],
+        "fontSize": "1.2rem",
+        "lineHeight": "1.8",
+        ":focus": {
+          "backgroundColor": Color.bgSecondary,
         },
       })
     }

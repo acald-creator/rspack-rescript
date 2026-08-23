@@ -4,7 +4,7 @@ open Emotion.Utils
 
 module Input = {
   // Input variant types
-  type variant = [#default | #filled | #outlined | #flushed]
+  type variant = [#default | #filled | #outlined | #flushed | #editorial]
   type size = [#sm | #md | #lg]
   type state = [#default | #error | #success | #warning]
 
@@ -88,6 +88,18 @@ module Input = {
           "boxShadow": `0 1px 0 0 ${Color.primary}`,
         },
       })
+    | #editorial => css({
+        "height": "auto",
+        "backgroundColor": "transparent",
+        "border": "none",
+        "borderRadius": Border.getRadius("sm"),
+        "padding": "0.2rem",
+        "marginInline": "-0.2rem",
+        "color": Color.textPrimary,
+        ":focus": {
+          "backgroundColor": Color.bgSecondary,
+        },
+      })
     }
   }
 
@@ -157,7 +169,7 @@ module Input = {
   ) => {
     let inputClassName = cx([
       baseStyles,
-      getSizeStyles(size),
+      variant == #editorial ? "" : getSizeStyles(size),
       getVariantStyles(variant),
       getStateStyles(state),
       getPlaceholderStyles(),

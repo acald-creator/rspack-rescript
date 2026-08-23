@@ -22,22 +22,21 @@ module PostQuery = %relay(`
 module Typography = Typography.Typography
 module Button = Button.Button
 module Skeleton = Skeleton.Skeleton
+module Prose = Prose.Prose
+module ArticleMeta = ArticleMeta.ArticleMeta
+module Link = Link.Link
 
-module Link = {
+module EntryNav = {
   @react.component
   let make = (~id, ~label, ~title, ~align) => {
     let href = "/posts/" ++ id
-    <a
+    <Link
       href={href}
-      onClick={evt => {
-        evt->ReactEvent.Mouse.preventDefault
-        RescriptReactRouter.push(href)
-      }}
+      variant=#nav
       className={css({
         "display": "flex",
         "flexDirection": "column",
         "gap": "0.35rem",
-        "textDecoration": "none",
         "textAlign": align == #"right" ? "right" : "left",
         "minWidth": "0",
         "flex": "1",
@@ -46,7 +45,7 @@ module Link = {
       <Typography.Body className={css({"color": Color.textPrimary, "margin": "0"})}>
         {React.string(title)}
       </Typography.Body>
-    </a>
+    </Link>
   }
 }
 
@@ -72,62 +71,39 @@ module Article = {
       let index = data.posts->Array.findIndex(entry => entry.id === post.id)
       let newer = index > 0 ? data.posts[index - 1] : None
       let older = index >= 0 ? data.posts[index + 1] : None
-      let articleStyles = css({
-        "maxWidth": "65ch",
-      })
-      let metaStyles = css({
-        "display": "flex",
-        "gap": "0.75rem",
-        "alignItems": "center",
-        "marginBottom": "1.5rem",
-        "paddingBottom": "1.5rem",
-        "borderBottom": `1px solid ${Color.border}`,
-      })
-      let bodyStyles = css({
-        "fontFamily": Theme.Theme.Typography.fontFamily["serif"],
-        "fontSize": "1.2rem",
-        "lineHeight": "1.8",
-        "color": Color.textPrimary,
-        "margin": "0 0 1.5em",
-      })
 
-      <article className={articleStyles}>
-        <div className={metaStyles}>
-          <Typography.Overline> {React.string(post.author.name)} </Typography.Overline>
-          <span className={css({"color": Color.textSecondary})}> {React.string("·")} </span>
-          <Typography.Overline> {React.string(DateFormat.formatLong(post.createdAt))} </Typography.Overline>
-        </div>
-        <Typography.Display size=#"3xl" className={css({"marginBottom": "2rem"})}>
-          {React.string(post.title)}
-        </Typography.Display>
-        {post.body
-        ->Excerpt.paragraphs
-        ->Array.mapWithIndex((paragraph, index) =>
-          <p key={Int.toString(index)} className={bodyStyles}> {React.string(paragraph)} </p>
-        )
-        ->React.array}
+      <article>
+        <Prose dropCap=true>
+          <ArticleMeta author={post.author.name} date={DateFormat.formatLong(post.createdAt)} />
+          <Prose.Title> {React.string(post.title)} </Prose.Title>
+          {post.body
+          ->Excerpt.paragraphs
+          ->Array.mapWithIndex((paragraph, index) =>
+            <Prose.Paragraph key={Int.toString(index)}> {React.string(paragraph)} </Prose.Paragraph>
+          )
+          ->React.array}
+        </Prose>
         <div
           className={css({
             "display": "flex",
             "justifyContent": "space-between",
             "gap": "2rem",
+            "maxWidth": "65ch",
             "marginTop": "3.5rem",
             "paddingTop": "2rem",
             "borderTop": `1px solid ${Color.border}`,
           })}>
           {switch older {
-          | Some(entry) => <Link id={entry.id} title={entry.title} label="Older" align=#"left" />
+          | Some(entry) => <EntryNav id={entry.id} title={entry.title} label="Older" align=#"left" />
           | None => <span />
           }}
           {switch newer {
-          | Some(entry) => <Link id={entry.id} title={entry.title} label="Newer" align=#"right" />
+          | Some(entry) => <EntryNav id={entry.id} title={entry.title} label="Newer" align=#"right" />
           | None => <span />
           }}
         </div>
         <div className={css({"marginTop": "2rem"})}>
-          <Button variant=#ghost onClick={_ => RescriptReactRouter.push("/posts")}>
-            {React.string("All posts")}
-          </Button>
+          <Link href="/posts" variant=#subtle> {React.string("All posts")} </Link>
         </div>
       </article>
     }

@@ -47,16 +47,9 @@ module AppShell = {
                 | "/posts" => "Posts"
                 | _ => "Components"
                 }
-                <a
-                  key={path}
-                  href={path}
-                  className={css({"color": Theme.Theme.Colors.text["secondary"]})}
-                  onClick={evt => {
-                    evt->ReactEvent.Mouse.preventDefault
-                    RescriptReactRouter.push(path)
-                  }}>
+                <Link.Link key={path} href={path} variant=#subtle>
                   {React.string(label)}
-                </a>
+                </Link.Link>
               })
               ->React.array}
             </div>
